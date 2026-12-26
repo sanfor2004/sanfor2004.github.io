@@ -1,0 +1,15 @@
+---
+// Hover / focus tooltip. Wrap the trigger in the default slot.
+interface Props {
+  text: string;
+  class?: string;
+}
+const { text, class: extra = '' } = Astro.props;
+---
+<span class:list={['group relative inline-flex', extra]} tabindex="0">
+  <slot />
+  <span
+    role="tooltip"
+    class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-sm bg-ink px-2 py-1 text-xs text-paper opacity-0 transition-opacity group-hover:opacity-100 group-focus:opacity-100"
+  >{text}</span>
+</span>

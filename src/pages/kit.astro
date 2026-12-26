@@ -1,0 +1,236 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import Button from '../components/ui/Button.astro';
+import Tag from '../components/ui/Tag.astro';
+import Mark from '../components/ui/Mark.astro';
+import Card from '../components/ui/Card.astro';
+import Input from '../components/ui/Input.astro';
+import Select from '../components/ui/Select.astro';
+import SelectMenu from '../components/ui/SelectMenu.astro';
+import Dropdown from '../components/ui/Dropdown.astro';
+import DropdownItem from '../components/ui/DropdownItem.astro';
+import Badge from '../components/ui/Badge.astro';
+import Tabs from '../components/ui/Tabs.astro';
+import Dialog from '../components/ui/Dialog.astro';
+import Tooltip from '../components/ui/Tooltip.astro';
+import SessionBox from '../components/ui/SessionBox.astro';
+import ServicesMenu from '../components/layout/ServicesMenu.astro';
+
+const fills = [
+  { cls: 'bg-paper', name: 'paper' },
+  { cls: 'bg-paper-deep', name: 'paper-deep' },
+  { cls: 'bg-white', name: 'white' },
+  { cls: 'bg-ink', name: 'ink' },
+  { cls: 'bg-primary', name: 'primary' },
+  { cls: 'bg-peach', name: 'peach' },
+  { cls: 'bg-line', name: 'line' },
+];
+const textTokens = [
+  { cls: 'text-ink', name: 'ink' },
+  { cls: 'text-graphite', name: 'graphite' },
+  { cls: 'text-muted', name: 'muted' },
+  { cls: 'text-primary-text', name: 'primary-text' },
+];
+const typeScale = ['text-5xl', 'text-4xl', 'text-3xl', 'text-2xl', 'text-xl', 'text-lg', 'text-base', 'text-sm'];
+---
+<BaseLayout title="UI Kit" seoTitle="UI Kit — Sanfor2004" description="Component and token reference for the Sanfor2004 design system." chrome={false} cta={false} sticky={false}>
+  <div class="px-6 py-14 md:px-10">
+    <Eyebrow dot tone="primary">Sanfor2004 / Design system</Eyebrow>
+    <h1 class="mt-4 font-display text-h1">UI Kit</h1>
+    <p class="mt-4 max-w-copy text-md text-graphite">
+      Every token and component, in one place. Shared by the site and the <Mark>stream scenes</Mark>.
+    </p>
+
+    <!-- COLORS -->
+    <section class="mt-16 border-t border-line pt-12">
+      <Eyebrow tone="primary">01 — Color</Eyebrow>
+      <h2 class="mt-3 font-display text-h2">Tokens</h2>
+      <div class="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-4 lg:grid-cols-7">
+        {fills.map((f) => (
+          <div>
+            <div class:list={['h-20 rounded-sm border border-line', f.cls]}></div>
+            <p class="mt-2 font-mono text-xs text-muted">{f.name}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-8 flex flex-wrap gap-6">
+        {textTokens.map((t) => (
+          <p class:list={['text-lg font-medium', t.cls]}>Aa — <span class="font-mono text-sm">{t.name}</span></p>
+        ))}
+      </div>
+    </section>
+
+    <!-- TYPOGRAPHY -->
+    <section class="mt-16 border-t border-line pt-12">
+      <Eyebrow tone="primary">02 — Type</Eyebrow>
+      <h2 class="mt-3 font-display text-h2">Scale</h2>
+      <div class="mt-8 space-y-3">
+        {typeScale.map((s) => (
+          <div class="flex items-baseline gap-6">
+            <span class="w-20 shrink-0 font-mono text-xs text-muted">{s}</span>
+            <span class:list={['font-display', s]}>The quick brown fox</span>
+          </div>
+        ))}
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <div><p class="font-mono text-xs text-muted">font-display · Syne</p><p class="mt-2 font-display text-2xl">Headlines</p></div>
+        <div><p class="font-mono text-xs text-muted">font-body · Sora</p><p class="mt-2 font-body text-2xl">Body copy</p></div>
+        <div><p class="font-mono text-xs text-muted">font-mono</p><p class="mt-2 font-mono text-2xl">code()</p></div>
+      </div>
+    </section>
+
+    <!-- BUTTONS -->
+    <section class="mt-16 border-t border-line pt-12">
+      <Eyebrow tone="primary">03 — Buttons</Eyebrow>
+      <h2 class="mt-3 font-display text-h2">Actions</h2>
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <Button href="#" variant="primary">Primary</Button>
+        <Button href="#" variant="ink">Ink</Button>
+        <Button href="#" variant="outline">Outline</Button>
+        <Button href="#" variant="primary" arrow>With arrow</Button>
+      </div>
+    </section>
+
+    <!-- TAGS / EYEBROW -->
+    <section class="mt-16 border-t border-line pt-12">
+      <Eyebrow tone="primary">04 — Labels</Eyebrow>
+      <h2 class="mt-3 font-display text-h2">Tags & eyebrows</h2>
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <Tag>Default</Tag>
+        <Tag quiet>Quiet</Tag>
+      </div>
+      <div class="mt-6 flex flex-col gap-3">
+        <Eyebrow>Muted eyebrow</Eyebrow>
+        <Eyebrow dot tone="primary">Primary with dot</Eyebrow>
+      </div>
+    </section>
+
+    <!-- CARDS -->
+    <section class="mt-16 border-t border-line pt-12">
+      <Eyebrow tone="primary">05 — Cards</Eyebrow>
+      <h2 class="mt-3 font-display text-h2">Surfaces</h2>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        <Card>
+          <Eyebrow>Default</Eyebrow>
+          <h3 class="mt-2 font-display text-xl">Paper card</h3>
+          <p class="mt-2 text-base text-graphite">A plain surface on the page background.</p>
+        </Card>
+        <Card tone="deep">
+          <Eyebrow>Deep</Eyebrow>
+          <h3 class="mt-2 font-display text-xl">Recessed card</h3>
+          <p class="mt-2 text-base text-graphite">A slightly sunken panel for contrast.</p>
+        </Card>
+        <Card href="#">
+          <Eyebrow tone="primary">Link</Eyebrow>
+          <h3 class="mt-2 font-display text-xl">Hover me</h3>
+          <p class="mt-2 text-base text-graphite">Border sharpens to ink on hover.</p>
+        </Card>
+      </div>
+    </section>
+
+    <!-- FORM -->
+    <section class="mt-16 border-t border-line pt-12">
+      <Eyebrow tone="primary">06 — Form</Eyebrow>
+      <h2 class="mt-3 font-display text-h2">Inputs</h2>
+      <div class="mt-8 grid max-w-2xl gap-6 sm:grid-cols-2">
+        <Input label="Name" name="name" placeholder="Ahmed" />
+        <Input label="Email" name="email" type="email" placeholder="you@site.com" />
+        <Input label="Handle" name="handle" prefix="@" placeholder="sanfor2004" />
+        <SelectMenu label="Session (custom)" name="session" placeholder="Pick a session…" options={[
+          { value: 'coding', label: 'Coding' },
+          { value: 'rob-run', label: 'ROB RUN' },
+          { value: 'league', label: 'League of Legends' },
+          { value: 'security', label: 'Security deep-dive' },
+        ]} />
+        <Select label="Native select (no-JS fallback)" name="session_native" options={[
+          { value: 'coding', label: 'Coding' },
+          { value: 'rob-run', label: 'ROB RUN' },
+          { value: 'league', label: 'League of Legends' },
+        ]} />
+      </div>
+      <p class="mt-4 max-w-copy text-sm text-muted">The custom one styles the whole open menu and the selected row; the native one is there for when you want zero JavaScript.</p>
+    </section>
+
+    <!-- DROPDOWN -->
+    <section class="mt-16 border-t border-line pt-12">
+      <Eyebrow tone="primary">07 — Dropdown</Eyebrow>
+      <h2 class="mt-3 font-display text-h2">Menu</h2>
+      <p class="mt-3 max-w-copy text-base text-graphite">Rebuilt in Paper &amp; Ink from the Teaching Platform pattern. Click to open, Escape or click-away to close.</p>
+      <div class="mt-8">
+        <Dropdown label="Services">
+          <DropdownItem href="#">ERP integration</DropdownItem>
+          <DropdownItem href="#">API & automation</DropdownItem>
+          <DropdownItem href="#">Backend systems</DropdownItem>
+          <DropdownItem href="#">Payments & billing</DropdownItem>
+        </Dropdown>
+      </div>
+    </section>
+
+    <!-- BADGES -->
+    <section class="mt-16 border-t border-line pt-12">
+      <Eyebrow tone="primary">08 — Badges</Eyebrow>
+      <h2 class="mt-3 font-display text-h2">Status pills</h2>
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <Badge tone="ink">Ink</Badge>
+        <Badge tone="primary">Live</Badge>
+        <Badge tone="muted">Draft</Badge>
+      </div>
+    </section>
+
+    <!-- TABS -->
+    <section class="mt-16 border-t border-line pt-12">
+      <Eyebrow tone="primary">09 — Tabs</Eyebrow>
+      <h2 class="mt-3 font-display text-h2">Tabbed content</h2>
+      <div class="mt-8 max-w-2xl">
+        <Tabs tabs={["Overview", "Behavior", "Notes"]}>
+          <div data-tab-panel><p class="text-base text-graphite">The overview panel. Tabs switch with a click; the first is open by default.</p></div>
+          <div data-tab-panel><p class="text-base text-graphite">The behavior panel. Rebuilt from the Teaching Platform tabs in Paper &amp; Ink.</p></div>
+          <div data-tab-panel><p class="text-base text-graphite">The notes panel. Panels are plain slots, so anything goes inside.</p></div>
+        </Tabs>
+      </div>
+    </section>
+
+    <!-- DIALOG + TOOLTIP -->
+    <section class="mt-16 border-t border-line pt-12">
+      <Eyebrow tone="primary">10 — Overlays</Eyebrow>
+      <h2 class="mt-3 font-display text-h2">Dialog & tooltip</h2>
+      <div class="mt-8 flex flex-wrap items-center gap-6">
+        <Dialog id="demo-dialog" trigger="Open dialog" title="Book a call" triggerVariant="primary">
+          <p>This modal is the native <code class="font-mono text-sm">&lt;dialog&gt;</code> element — the browser traps focus and Escape closes it. Click outside to dismiss.</p>
+        </Dialog>
+        <Tooltip text="I'm a tooltip">
+          <span class="inline-flex min-h-12 items-center rounded-sm border border-line px-5 text-base text-graphite">Hover or focus me</span>
+        </Tooltip>
+      </div>
+    </section>
+
+    <!-- SESSION BOX -->
+    <section class="mt-16 border-t border-line pt-12">
+      <Eyebrow tone="primary">11 — Stream</Eyebrow>
+      <h2 class="mt-3 font-display text-h2">Session box</h2>
+      <p class="mt-3 max-w-copy text-base text-graphite">The "now playing" chip for the OBS scenes. One main scene, swap the label.</p>
+      <div class="mt-8 flex flex-wrap gap-5">
+        <SessionBox label="Coding" sub="Building the UI kit" />
+        <SessionBox label="ROB RUN" sub="Gameplay" />
+        <SessionBox label="League of Legends" />
+      </div>
+    </section>
+
+    <!-- SERVICES MEGA-MENU -->
+    <section class="mt-16 border-t border-line pt-12">
+      <Eyebrow tone="primary">12 — Navigation</Eyebrow>
+      <h2 class="mt-3 font-display text-h2">Services mega-menu</h2>
+      <p class="mt-3 max-w-copy text-base text-graphite">The Stripe-style dropdown used in the site navbar. Hover or click "Services": the chevron flips, a two-column panel drops, and the page blurs behind it.</p>
+      <div class="mt-8 flex h-14 items-center gap-8 rounded-sm border border-line bg-paper px-6 text-ui">
+        <span class="font-display font-bold">Sanfor2004</span>
+        <ServicesMenu />
+        <span class="text-muted">Work</span>
+        <span class="text-muted">Articles</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- Page-blur backdrop for the mega-menu demo above -->
+  <div data-smenu-blur class="pointer-events-none invisible fixed inset-0 z-30 bg-paper/40 opacity-0 backdrop-blur-sm transition-opacity duration-200"></div>
+</BaseLayout>

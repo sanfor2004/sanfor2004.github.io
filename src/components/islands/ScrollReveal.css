@@ -1,0 +1,17 @@
+/* Adapted for the Sanfor2004 design system: the revealed text inherits the
+   surrounding typography (font, size, weight) instead of forcing a heading
+   size, so it can be used on a paragraph or a heading. Structure is unchanged. */
+.scroll-reveal {
+  margin: 0;
+}
+
+.scroll-reveal-text {
+  display: block;
+  font: inherit;
+  color: inherit;
+}
+
+.scroll-reveal-word,
+.scroll-reveal-piece {
+  display: inline-block;
+}

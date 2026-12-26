@@ -1,0 +1,18 @@
+---
+// A single row inside <Dropdown>. Renders as a link, or a button when no href.
+interface Props {
+  href?: string;
+  class?: string;
+}
+const { href, class: extra = '' } = Astro.props;
+const cls = [
+  'block w-full px-4 py-2.5 text-left text-base text-graphite no-underline transition-colors hover:bg-paper-deep hover:text-ink focus:bg-paper-deep focus:text-ink focus:outline-none',
+  extra,
+];
+const external = href?.startsWith('http');
+---
+{href ? (
+  <a href={href} role="menuitem" target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined} class:list={cls}><slot /></a>
+) : (
+  <button type="button" role="menuitem" class:list={cls}><slot /></button>
+)}

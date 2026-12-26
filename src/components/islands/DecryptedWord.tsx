@@ -44,7 +44,6 @@ export default function DecryptedWord({ words, interval = 3000 }: Props) {
       {/* Screen readers get the full list once, not a stream of random letters. */}
       <span className="sr-only">{words.join(', ')}</span>
       <span aria-hidden="true" className="font-body font-medium text-primary-text">{text}</span>
-      <span aria-hidden="true" className="caret" />
     </span>
   );
 }

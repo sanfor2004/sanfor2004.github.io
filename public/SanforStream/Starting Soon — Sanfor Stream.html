@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Starting Soon — Sanfor</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.16/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.16/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.18/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.18/700.css">
+<style>
+  :root{
+    --bg:#141310; --bg2:#1b1915; --ink:#F5F1E8; --muted:#8A8477;
+    --orange:#EE5712; --line:rgba(245,241,232,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;background:var(--bg);overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center}
+  /* stage is exactly 1080p; scales down only for small previews. In OBS (1920x1080 source) scale = 1 */
+  #stage{
+    position:relative;width:1920px;height:1080px;flex:0 0 auto;
+    background:
+      radial-gradient(1200px 700px at 50% 34%, rgba(238,87,18,.10), transparent 60%),
+      radial-gradient(900px 900px at 82% 90%, rgba(238,87,18,.05), transparent 60%),
+      var(--bg);
+    color:var(--ink);overflow:hidden;
+    font-family:'Inter',system-ui,sans-serif;
+  }
+  /* vertical guide lines + grid */
+  .grid{position:absolute;inset:0;opacity:.5;
+    background-image:
+      linear-gradient(var(--line) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:64px 64px;animation:drift 24s linear infinite}
+  @keyframes drift{to{background-position:64px 64px}}
+  .guides{position:absolute;inset:0}
+  .guides span{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+  .guides span:nth-child(1){left:160px}.guides span:nth-child(2){left:50%}
+  .guides span:nth-child(3){right:160px}
+  /* soft film noise */
+  .noise{position:absolute;inset:-50%;opacity:.045;pointer-events:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    animation:grain 1.2s steps(3) infinite}
+  @keyframes grain{to{transform:translate(6px,-4px)}}
+  .scan{position:absolute;left:0;right:0;height:180px;top:-200px;
+    background:linear-gradient(180deg,transparent,rgba(238,87,18,.06),transparent);
+    animation:sweep 7s linear infinite}
+  @keyframes sweep{to{top:1100px}}
+
+  .wrap{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:0 160px}
+  .kick{display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;
+    font-size:22px;letter-spacing:.42em;color:var(--muted);text-transform:uppercase}
+  .dot{width:12px;height:12px;border-radius:50%;background:var(--orange);
+    box-shadow:0 0 0 0 rgba(238,87,18,.6);animation:pulse 1.8s ease-out infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(238,87,18,.55)}70%{box-shadow:0 0 0 22px rgba(238,87,18,0)}100%{box-shadow:0 0 0 0 rgba(238,87,18,0)}}
+  h1{font-weight:800;font-size:150px;line-height:.92;letter-spacing:-.02em;margin:30px 0 8px}
+  h1 .o{color:var(--orange)}
+  .prompt{font-family:'JetBrains Mono',monospace;font-size:30px;color:var(--muted);margin-top:30px}
+  .prompt .u{color:var(--ink)}
+  .cur{display:inline-block;width:15px;height:30px;background:var(--orange);
+    transform:translateY(5px);margin-left:4px;animation:blink 1.06s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .count{margin-top:54px;font-family:'JetBrains Mono',monospace;font-weight:700;
+    font-size:92px;color:var(--orange);letter-spacing:.04em;
+    text-shadow:0 0 44px rgba(238,87,18,.35)}
+  .clabel{font-family:'JetBrains Mono',monospace;font-size:18px;letter-spacing:.4em;
+    color:var(--muted);text-transform:uppercase;margin-top:6px}
+
+  /* top-left brand + bottom bar */
+  .brand{position:absolute;top:60px;left:160px;font-family:'JetBrains Mono',monospace;
+    font-weight:700;font-size:26px;letter-spacing:.12em}
+  .brand .o{color:var(--orange)}
+  .tag{position:absolute;top:66px;right:160px;font-family:'JetBrains Mono',monospace;
+    font-size:18px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
+  .bar{position:absolute;left:160px;right:160px;bottom:60px;display:flex;
+    justify-content:space-between;align-items:center;
+    font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--muted);
+    border-top:1px solid var(--line);padding-top:26px}
+  .bar b{color:var(--ink);font-weight:400}
+  .bar .sep{color:var(--orange);margin:0 14px}
+</style>
+</head>
+<body>
+  <div id="stage">
+    <div class="grid"></div>
+    <div class="guides"><span></span><span></span><span></span></div>
+    <div class="scan"></div>
+    <div class="noise"></div>
+
+    <div class="brand">SANFOR<span class="o">_</span></div>
+    <div class="tag" id="sessionTag">TODAY&nbsp;//&nbsp;SECURITY DEEP-DIVE</div>
+
+    <div class="wrap">
+      <div class="kick"><span class="dot"></span>Stream</div>
+      <h1>STARTING<br>SOON<span class="o">.</span></h1>
+      <div class="prompt">sanfor@live:~$ <span class="u">./begin --in</span><span class="cur"></span></div>
+      <div class="count" id="count">05:00</div>
+      <div class="clabel">grab a seat</div>
+    </div>
+
+    <div class="bar">
+      <div>YT <b>/sanfor</b><span class="sep">·</span>KICK <b>/sanfor</b><span class="sep">·</span>GH <b>/Sanfor2004</b></div>
+      <div><b>sanfor2004.com</b></div>
+    </div>
+  </div>
+
+<script>
+/* ============== EDIT ME ==============
+   START_MINUTES : countdown length when the page loads (minutes)
+   SESSION_LABEL : the line top-right (what today is)
+   Change, save, reload the browser source in OBS.          */
+const START_MINUTES = 5;
+const SESSION_LABEL  = "TODAY // SECURITY DEEP-DIVE";
+/* ==================================== */
+
+document.getElementById('sessionTag').innerHTML =
+  SESSION_LABEL.replace(/\/\//,'&nbsp;//&nbsp;');
+
+const end = Date.now() + START_MINUTES*60*1000;
+const el  = document.getElementById('count');
+function tick(){
+  let s = Math.max(0, Math.round((end - Date.now())/1000));
+  const m = String(Math.floor(s/60)).padStart(2,'0');
+  const ss= String(s%60).padStart(2,'0');
+  el.textContent = m+':'+ss;
+  if(s===0){ el.textContent='00:00';
+    document.querySelector('.clabel').textContent='starting now'; return; }
+  requestAnimationFrame(()=>setTimeout(tick,250));
+}
+tick();
+</script>
+</body>
+</html>

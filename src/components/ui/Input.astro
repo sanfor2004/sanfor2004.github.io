@@ -1,0 +1,32 @@
+---
+// Text field, Paper & Ink. Orange focus accent; optional mono prefix (e.g. a "$" or ">").
+interface Props {
+  label?: string;
+  name?: string;
+  id?: string;
+  type?: string;
+  placeholder?: string;
+  value?: string;
+  prefix?: string;
+  required?: boolean;
+  class?: string;
+}
+const { label, name, id = name, type = 'text', placeholder, value, prefix, required = false, class: extra = '' } = Astro.props;
+---
+<label class:list={['block', extra]}>
+  {label && (
+    <span class="mb-2 block text-xs uppercase tracking-label text-muted">{label}</span>
+  )}
+  <div class="flex min-h-12 items-center rounded-sm border border-line bg-white px-4 transition-colors hover:border-graphite focus-within:border-ink focus-within:ring-2 focus-within:ring-primary">
+    {prefix && <span class="mr-2 select-none font-mono text-sm text-muted">{prefix}</span>}
+    <input
+      id={id}
+      name={name}
+      type={type}
+      placeholder={placeholder}
+      value={value}
+      required={required}
+      class="w-full bg-transparent text-base text-graphite placeholder:text-muted focus:outline-none"
+    />
+  </div>
+</label>

@@ -1,0 +1,23 @@
+---
+// Paper & Ink surface. Plain container, or a link card when `href` is set.
+interface Props {
+  href?: string;
+  tone?: 'paper' | 'deep';
+  class?: string;
+}
+const { href, tone = 'paper', class: extra = '' } = Astro.props;
+const base = [
+  'block rounded-sm border p-6 transition-colors',
+  tone === 'deep' ? 'bg-paper-deep' : 'bg-paper',
+  href ? 'border-line hover:border-ink' : 'border-line',
+  extra,
+];
+const external = href?.startsWith('http');
+---
+{href ? (
+  <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined} class:list={[...base, 'no-underline']}>
+    <slot />
+  </a>
+) : (
+  <div class:list={base}><slot /></div>
+)}

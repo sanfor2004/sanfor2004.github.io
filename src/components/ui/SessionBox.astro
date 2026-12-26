@@ -1,0 +1,20 @@
+---
+// Stream "now playing" chip. Shows what the current session is (Coding, ROB RUN, League...).
+// Shared by the site kit and the OBS scenes. Ink ground + pulsing orange dot.
+interface Props {
+  label: string;
+  sub?: string;
+  class?: string;
+}
+const { label, sub, class: extra = '' } = Astro.props;
+---
+<div class:list={['inline-flex items-center gap-3 rounded-sm bg-ink px-4 py-2.5', extra]}>
+  <span class="relative flex size-2.5">
+    <span class="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75"></span>
+    <span class="relative inline-flex size-2.5 rounded-full bg-primary"></span>
+  </span>
+  <div class="leading-tight">
+    <span class="block font-mono text-ui uppercase tracking-label text-paper">{label}</span>
+    {sub && <span class="block font-mono text-xs text-muted">{sub}</span>}
+  </div>
+</div>

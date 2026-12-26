@@ -1,0 +1,14 @@
+/* Split Text: inherits the heading's typography; words/pieces animate in. */
+.split-text {
+  display: inline;
+}
+
+.split-word {
+  display: inline-block;
+  white-space: pre;
+}
+
+.split-piece {
+  display: inline-block;
+  will-change: transform, opacity;
+}

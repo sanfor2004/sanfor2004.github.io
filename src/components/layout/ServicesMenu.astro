@@ -1,0 +1,101 @@
+---
+// Stripe-style Services mega-menu: hover (or click/focus) to open, chevron flips,
+// a multi-column panel drops down and the page behind blurs. The blur overlay lives
+// in Navbar as [data-smenu-blur]; this script toggles it.
+import { serviceMenu, site } from '../../data/site';
+import ArrowUpRight from '../ui/ArrowUpRight.astro';
+---
+<div class="relative flex h-full items-center" data-smenu>
+  <button
+    type="button"
+    data-smenu-trigger
+    aria-expanded="false"
+    aria-haspopup="true"
+    class="flex h-full items-center gap-1.5 whitespace-nowrap no-underline"
+  >
+    Services
+    <svg class="smenu-chevron transition-transform duration-200" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <div
+    data-smenu-panel
+    class="invisible absolute left-0 top-full z-50 w-[min(44rem,92vw)] translate-y-1 opacity-0 transition-all duration-200"
+  >
+    <div class="overflow-hidden rounded-b-sm border border-line bg-paper shadow-lg">
+      <div class="grid grid-cols-2 gap-x-8 gap-y-7 p-7">
+        {serviceMenu.map((col) => (
+          <div>
+            <p class="mb-3 text-xs uppercase tracking-label text-muted">{col.heading}</p>
+            <ul class="-mx-3 space-y-1">
+              {col.items.map((it) => (
+                <li>
+                  <a href={it.href} class="group block rounded-sm px-3 py-2 no-underline transition-colors hover:bg-paper-deep">
+                    <span class="flex items-center gap-1.5 font-medium text-ink">
+                      {it.label}
+                      <span class="translate-x-0 text-primary opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"><ArrowUpRight size={13} /></span>
+                    </span>
+                    <span class="mt-0.5 block text-sm text-graphite">{it.desc}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <a
+        href={site.bookCall}
+        target="_blank"
+        rel="noopener"
+        class="flex items-center justify-between gap-2 border-t border-line bg-paper-deep px-7 py-4 text-ui no-underline transition-colors hover:bg-ink hover:text-paper"
+      >
+        <span><b class="font-medium">Not sure what you need?</b> Book a free call.</span>
+        <ArrowUpRight size={16} />
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function initServicesMenu() {
+    document.querySelectorAll('[data-smenu]').forEach((root) => {
+      const el = root as HTMLElement;
+      if (el.dataset.smenuReady) return;
+      el.dataset.smenuReady = 'true';
+      const trigger = el.querySelector('[data-smenu-trigger]') as HTMLElement;
+      const panel = el.querySelector('[data-smenu-panel]') as HTMLElement;
+      const chevron = el.querySelector('.smenu-chevron') as HTMLElement | null;
+      const blur = document.querySelector('[data-smenu-blur]') as HTMLElement | null;
+      let t: number | undefined;
+      const open = () => {
+        if (t) clearTimeout(t);
+        panel.classList.remove('invisible', 'opacity-0', 'translate-y-1');
+        trigger.setAttribute('aria-expanded', 'true');
+        if (chevron) chevron.style.transform = 'rotate(180deg)';
+        blur?.classList.remove('invisible', 'opacity-0');
+      };
+      const close = () => {
+        panel.classList.add('invisible', 'opacity-0', 'translate-y-1');
+        trigger.setAttribute('aria-expanded', 'false');
+        if (chevron) chevron.style.transform = '';
+        blur?.classList.add('invisible', 'opacity-0');
+      };
+      const delayedClose = () => { t = window.setTimeout(close, 140); };
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        trigger.getAttribute('aria-expanded') === 'true' ? close() : open();
+      });
+      el.addEventListener('mouseenter', open);
+      el.addEventListener('mouseleave', delayedClose);
+      panel.addEventListener('mouseenter', () => { if (t) clearTimeout(t); });
+      el.addEventListener('keydown', (e) => {
+        if ((e as KeyboardEvent).key === 'Escape') { close(); trigger.focus(); }
+      });
+      document.addEventListener('click', (e) => { if (!el.contains(e.target as Node)) close(); });
+    });
+  }
+  initServicesMenu();
+  document.addEventListener('astro:after-swap', initServicesMenu);
+</script>

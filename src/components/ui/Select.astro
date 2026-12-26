@@ -1,0 +1,36 @@
+---
+// Native, accessible select styled on the Paper & Ink system (no JS, no deps).
+interface Props {
+  label?: string;
+  name?: string;
+  id?: string;
+  options: { value: string; label: string }[];
+  value?: string;
+  required?: boolean;
+  class?: string;
+}
+const { label, name, id = name, options, value, required = false, class: extra = '' } = Astro.props;
+---
+<label class:list={['block', extra]}>
+  {label && (
+    <span class="mb-2 block text-xs uppercase tracking-label text-muted">{label}</span>
+  )}
+  <div class="relative">
+    <select
+      id={id}
+      name={name}
+      required={required}
+      class="min-h-12 w-full appearance-none rounded-sm border border-line bg-white pl-4 pr-10 text-base text-graphite transition-colors hover:border-graphite focus:border-ink focus:outline-none"
+    >
+      {options.map((o) => (
+        <option value={o.value} selected={o.value === value}>{o.label}</option>
+      ))}
+    </select>
+    <svg
+      class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted"
+      width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"
+    >
+      <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </div>
+</label>

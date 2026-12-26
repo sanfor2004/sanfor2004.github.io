@@ -1,0 +1,64 @@
+---
+// Modal built on the native <dialog> element (accessible, focus-trapped by the browser).
+// Renders a trigger button plus the modal. Put modal content in the default slot.
+interface Props {
+  id: string;
+  trigger: string;
+  title?: string;
+  triggerVariant?: 'primary' | 'ink' | 'outline';
+  class?: string;
+}
+const { id, trigger, title, triggerVariant = 'outline', class: extra = '' } = Astro.props;
+const variants = {
+  primary: 'bg-primary text-ink hover:bg-ink hover:text-paper',
+  ink: 'bg-ink text-paper hover:bg-primary hover:text-ink',
+  outline: 'border border-ink text-ink hover:bg-ink hover:text-paper',
+};
+---
+<button
+  type="button"
+  data-open-dialog={id}
+  class:list={['inline-flex min-h-12 items-center justify-center gap-2 rounded-sm px-6 text-base font-medium transition-colors', variants[triggerVariant], extra]}
+>{trigger}</button>
+
+<dialog id={id} class="dlg m-auto w-[min(92vw,34rem)] rounded-sm border border-line bg-paper p-0 text-ink">
+  <div class="flex items-start justify-between gap-4 border-b border-line px-6 py-4">
+    <h2 class="font-display text-xl">{title}</h2>
+    <button type="button" data-close-dialog={id} aria-label="Close" class="text-muted transition-colors hover:text-ink">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+  <div class="px-6 py-5 text-base text-graphite">
+    <slot />
+  </div>
+</dialog>
+
+<style>
+  .dlg::backdrop { background: rgba(17, 17, 17, 0.45); } /* check-tokens-ignore: native ::backdrop needs a literal */
+</style>
+
+<script>
+  function initDialogs() {
+    document.querySelectorAll('[data-open-dialog]').forEach((btn) => {
+      const el = btn as HTMLElement;
+      if (el.dataset.dlgReady) return;
+      el.dataset.dlgReady = 'true';
+      const id = el.dataset.openDialog!;
+      const dlg = document.getElementById(id) as HTMLDialogElement | null;
+      if (!dlg) return;
+      el.addEventListener('click', () => dlg.showModal());
+      dlg.querySelectorAll(`[data-close-dialog="${id}"]`).forEach((c) =>
+        c.addEventListener('click', () => dlg.close())
+      );
+      dlg.addEventListener('click', (e) => {
+        const r = dlg.getBoundingClientRect();
+        const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        if (!inside) dlg.close();
+      });
+    });
+  }
+  initDialogs();
+  document.addEventListener('astro:after-swap', initDialogs);
+</script>

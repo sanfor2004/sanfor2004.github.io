@@ -1,0 +1,124 @@
+---
+// Fully custom single-select (listbox) — the whole menu is styled, unlike a native <select>.
+// Keyboard: up/down to move, Enter to pick, Esc to close, Home/End. Writes a hidden input for forms.
+interface Props {
+  label?: string;
+  name?: string;
+  options: { value: string; label: string }[];
+  value?: string;
+  placeholder?: string;
+  class?: string;
+}
+const { label, name, options, value, placeholder = 'Select…', class: extra = '' } = Astro.props;
+const selected = options.find((o) => o.value === value);
+---
+<label class:list={['block', extra]}>
+  {label && (
+    <span class="mb-2 block text-xs uppercase tracking-label text-muted">{label}</span>
+  )}
+  <div class="relative" data-select>
+    <button
+      type="button"
+      data-select-trigger
+      aria-haspopup="listbox"
+      aria-expanded="false"
+      class="flex min-h-12 w-full items-center justify-between gap-2 rounded-sm border border-line bg-white px-4 text-left text-base transition-colors hover:border-graphite focus:border-ink focus:outline-none focus:ring-2 focus:ring-primary"
+    >
+      <span data-select-label class:list={[selected ? 'text-graphite' : 'text-muted']}>
+        {selected ? selected.label : placeholder}
+      </span>
+      <svg class="dd-chevron shrink-0 text-muted transition-transform" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <input type="hidden" name={name} data-select-input value={selected ? selected.value : ''} />
+    <ul
+      role="listbox"
+      data-select-panel
+      tabindex="-1"
+      class="absolute z-40 mt-2 hidden max-h-64 w-full overflow-auto rounded-sm border border-line bg-white py-1 shadow-sm"
+    >
+      {options.map((o) => (
+        <li
+          role="option"
+          data-select-option
+          data-value={o.value}
+          aria-selected={o.value === value ? 'true' : 'false'}
+          class="flex cursor-pointer items-center justify-between gap-2 px-4 py-2.5 text-base text-graphite transition-colors hover:bg-paper-deep aria-selected:text-ink data-[active=true]:bg-paper-deep"
+        >
+          <span>{o.label}</span>
+          <span class:list={['size-2 rounded-full bg-primary', o.value === value ? '' : 'hidden']} data-select-dot></span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</label>
+
+<script>
+  function initSelects() {
+    document.querySelectorAll('[data-select]').forEach((root) => {
+      const el = root as HTMLElement;
+      if (el.dataset.selectReady) return;
+      el.dataset.selectReady = 'true';
+      const trigger = el.querySelector('[data-select-trigger]') as HTMLElement;
+      const panel = el.querySelector('[data-select-panel]') as HTMLElement;
+      const labelEl = el.querySelector('[data-select-label]') as HTMLElement;
+      const input = el.querySelector('[data-select-input]') as HTMLInputElement;
+      const chevron = el.querySelector('.dd-chevron') as HTMLElement;
+      const opts = Array.from(el.querySelectorAll('[data-select-option]')) as HTMLElement[];
+      let active = Math.max(0, opts.findIndex((o) => o.getAttribute('aria-selected') === 'true'));
+
+      const paint = () => opts.forEach((o, i) => o.setAttribute('data-active', i === active ? 'true' : 'false'));
+      const open = () => {
+        panel.classList.remove('hidden');
+        trigger.setAttribute('aria-expanded', 'true');
+        if (chevron) chevron.style.transform = 'rotate(180deg)';
+        paint();
+        opts[active]?.scrollIntoView({ block: 'nearest' });
+      };
+      const close = () => {
+        panel.classList.add('hidden');
+        trigger.setAttribute('aria-expanded', 'false');
+        if (chevron) chevron.style.transform = '';
+      };
+      const isOpen = () => trigger.getAttribute('aria-expanded') === 'true';
+      const pick = (i: number) => {
+        const o = opts[i];
+        if (!o) return;
+        opts.forEach((x) => {
+          x.setAttribute('aria-selected', 'false');
+          x.querySelector('[data-select-dot]')?.classList.add('hidden');
+        });
+        o.setAttribute('aria-selected', 'true');
+        o.querySelector('[data-select-dot]')?.classList.remove('hidden');
+        labelEl.textContent = o.textContent!.trim();
+        labelEl.classList.remove('text-muted');
+        labelEl.classList.add('text-graphite');
+        input.value = o.dataset.value || '';
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        close();
+        trigger.focus();
+      };
+
+      trigger.addEventListener('click', (e) => { e.stopPropagation(); isOpen() ? close() : open(); });
+      opts.forEach((o, i) => {
+        o.addEventListener('click', () => pick(i));
+        o.addEventListener('mousemove', () => { active = i; paint(); });
+      });
+      el.addEventListener('keydown', (e) => {
+        const k = (e as KeyboardEvent).key;
+        if (!isOpen() && (k === 'ArrowDown' || k === 'Enter' || k === ' ')) { e.preventDefault(); open(); return; }
+        if (!isOpen()) return;
+        if (k === 'ArrowDown') { e.preventDefault(); active = Math.min(opts.length - 1, active + 1); paint(); opts[active].scrollIntoView({ block: 'nearest' }); }
+        else if (k === 'ArrowUp') { e.preventDefault(); active = Math.max(0, active - 1); paint(); opts[active].scrollIntoView({ block: 'nearest' }); }
+        else if (k === 'Home') { e.preventDefault(); active = 0; paint(); }
+        else if (k === 'End') { e.preventDefault(); active = opts.length - 1; paint(); }
+        else if (k === 'Enter' || k === ' ') { e.preventDefault(); pick(active); }
+        else if (k === 'Escape') { e.preventDefault(); close(); trigger.focus(); }
+      });
+      document.addEventListener('click', (e) => { if (!el.contains(e.target as Node)) close(); });
+    });
+  }
+  initSelects();
+  document.addEventListener('astro:after-swap', initSelects);
+</script>

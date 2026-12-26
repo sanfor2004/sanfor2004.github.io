@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Eyebrow from '../../components/ui/Eyebrow.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import { servicePages } from '../../data/service-pages';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return servicePages.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+---
+<BaseLayout title={s.label} seoTitle={`${s.label} — Sanfor2004`} description={s.intro}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": `${site.url}/services/${s.slug}/#service`,
+    "name": `${s.label} — Sanfor2004`,
+    "url": `${site.url}/services/${s.slug}/`,
+    "description": s.intro,
+    "provider": { "@id": `${site.url}/#person` },
+    "areaServed": "Worldwide",
+    "potentialAction": {
+      "@type": "ReserveAction",
+      "target": { "@type": "EntryPoint", "urlTemplate": site.bookCall },
+      "name": "Book a free call"
+    }
+  })} />
+
+  <!-- Hero -->
+  <section class="flex flex-col gap-6 border-b border-line px-5 pt-24 pb-12 md:px-8">
+    <Eyebrow>{s.eyebrow}</Eyebrow>
+    <h1 class="max-w-head text-h1 tracking-tighter">{s.title}</h1>
+    <p class="max-w-copy text-lg font-light text-graphite">{s.intro}</p>
+    <div class="flex flex-wrap gap-4">
+      <Button href={site.bookCall} cta={`${s.slug}_page_hero`}>Book a free call</Button>
+      <Button href="/projects/" variant="outline" arrow>See the work</Button>
+    </div>
+  </section>
+
+  <!-- What this includes -->
+  <section class="px-5 py-16 md:px-8">
+    <Eyebrow tone="primary">What this includes</Eyebrow>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2">
+      {s.includes.map((it) => (
+        <Card tone="deep">
+          <h2 class="font-display text-xl">{it.h}</h2>
+          <p class="mt-2 text-base text-graphite">{it.p}</p>
+        </Card>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

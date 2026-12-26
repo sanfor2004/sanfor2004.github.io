@@ -24,14 +24,31 @@ export const contact = {
   ],
 };
 
-export const nav: { label: string; href: string; short?: string }[] = [
+export const nav: { label: string; href: string; short?: string; hasMenu?: boolean }[] = [
   { label: 'About', href: '/about/' },
-  // `short` shows on tablet widths (768–1023px), where the full label pushes the CTA off the row.
-  { label: 'ERP Services', short: 'ERP', href: '/services/erp/' },
+  // Services opens a mega-menu (see serviceMenu); href is the fallback landing page.
+  { label: 'Services', short: 'Services', href: '/services/erp/', hasMenu: true },
   { label: 'Work', href: '/projects/' },
   { label: 'Articles', href: '/articles/' },
   { label: 'Art', href: '/art/' },
   { label: 'Links', href: '/links/' },
+];
+
+/**
+ * Services mega-menu columns. Each item needs its own page over time; until then
+ * they point at the ERP services page (and Articles for the security track).
+ */
+export const serviceMenu: { heading: string; items: { label: string; desc: string; href: string }[] }[] = [
+  { heading: 'What I build', items: [
+    { label: 'Backend & APIs', desc: 'Laravel, Django & Node that stay fast under real traffic', href: '/services/backend/' },
+    { label: 'Automation', desc: 'Copy-paste work turned into pipelines that run themselves', href: '/services/automation/' },
+    { label: 'AI integration', desc: 'LLMs wired into real workflows, with guardrails', href: '/services/ai/' },
+    { label: 'Payments', desc: 'Checkout, subscriptions & payouts that reconcile to the cent', href: '/services/payments/' },
+  ]},
+  { heading: 'Specialties', items: [
+    { label: 'ERP integration', desc: 'Odoo, SAP, Dynamics 365 & NetSuite', href: '/services/erp/' },
+    { label: 'Security — explain & defend', desc: 'How real bugs worked, and how to detect & patch them', href: '/articles/' },
+  ]},
 ];
 
 export const footerLinks = [
@@ -47,6 +64,9 @@ export const linkGroups = [
     { label: 'Upwork', href: site.upwork },
     { label: 'Contra', href: site.contra },
     { label: 'Cal.com', href: site.bookCall },
+  ]},
+  { name: 'Live', links: [
+    { label: 'YouTube — Live', href: 'https://youtube.com/@sanfor2004/streams' },
   ]},
   { name: 'Writing', links: [
     { label: 'DEV', href: 'https://dev.to/sanfor2004' },

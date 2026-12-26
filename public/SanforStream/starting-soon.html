@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Starting Soon — Sanfor</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/syne@5.0.18/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora@5.0.17/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.18/700.css">
+<style>
+  :root{
+    --sky-top:#0a0e27; --sky-mid:#1a1b3a; --sky-low:#34284f; --dusk:#5b3a63;
+    --cream:#f3ead6; --muted:#b9b2c9; --orange:#ee5712; --warm:#ffb46b;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:var(--sky-top)}
+  body{display:flex;align-items:center;justify-content:center;
+    font-family:'Sora',system-ui,sans-serif}
+  #stage{position:relative;width:1920px;height:1080px;flex:0 0 auto;overflow:hidden;
+    background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 45%,var(--sky-low) 74%,var(--dusk) 100%)}
+
+  /* warm horizon glow */
+  .horizon{position:absolute;left:0;right:0;bottom:0;height:420px;
+    background:radial-gradient(1200px 360px at 60% 100%, rgba(255,150,80,.22), transparent 70%)}
+
+  /* stars */
+  .star{position:absolute;background:#fff;border-radius:50%;animation:tw var(--d,3s) ease-in-out infinite;opacity:.8}
+  @keyframes tw{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+
+  /* moon */
+  .moon{position:absolute;top:120px;left:190px;width:150px;height:150px;border-radius:50%;
+    background:var(--cream);box-shadow:0 0 70px 18px rgba(243,234,214,.35);}
+  .moon::after{content:"";position:absolute;top:-16px;right:-6px;width:150px;height:150px;border-radius:50%;
+    background:var(--sky-top);box-shadow:none}
+
+  /* shooting star */
+  .shoot{position:absolute;top:180px;left:60%;width:140px;height:2px;
+    background:linear-gradient(90deg,transparent,#fff);opacity:0;border-radius:2px;
+    transform:rotate(18deg);animation:shoot 9s ease-in infinite}
+  @keyframes shoot{0%,88%{opacity:0;transform:translate(0,0) rotate(18deg)}
+    90%{opacity:1}100%{opacity:0;transform:translate(-520px,180px) rotate(18deg)}}
+
+  /* fireflies (brand orange) */
+  .fly{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--warm);
+    box-shadow:0 0 12px 3px rgba(255,150,80,.8);animation:drift var(--fd,11s) ease-in-out infinite}
+  @keyframes drift{0%{transform:translate(0,0);opacity:0}
+    20%{opacity:.9}50%{transform:translate(40px,-34px);opacity:.6}
+    80%{opacity:.9}100%{transform:translate(-20px,10px);opacity:0}}
+
+  /* foreground hills + grass (SVG) */
+  .fg{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;display:block}
+
+  /* cabin */
+  .cabin{position:absolute;bottom:150px;right:360px;width:70px;height:56px;
+    background:#120f1c;border-radius:3px}
+  .cabin::before{content:"";position:absolute;top:-26px;left:-8px;border-left:43px solid transparent;
+    border-right:43px solid transparent;border-bottom:28px solid #120f1c}
+  .cabin .win{position:absolute;top:16px;left:24px;width:22px;height:20px;background:var(--orange);
+    border-radius:2px;box-shadow:0 0 22px 6px rgba(238,87,18,.7);animation:flicker 4s ease-in-out infinite}
+  @keyframes flicker{0%,100%{opacity:.9}50%{opacity:.6}}
+
+  /* content */
+  .wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;text-align:center;z-index:5;padding-bottom:90px}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.4em;
+    text-transform:uppercase;color:var(--warm);display:flex;align-items:center;gap:12px}
+  .tdot{width:10px;height:10px;border-radius:50%;background:var(--orange);
+    box-shadow:0 0 0 0 rgba(238,87,18,.6);animation:pulse 2s ease-out infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(238,87,18,.5)}70%{box-shadow:0 0 0 20px rgba(238,87,18,0)}100%{box-shadow:0 0 0 0 rgba(238,87,18,0)}}
+  h1{font-family:'Syne',sans-serif;font-weight:700;font-size:140px;line-height:.95;color:var(--cream);
+    margin:26px 0 6px;letter-spacing:.01em;text-shadow:0 0 50px rgba(243,234,214,.25)}
+  .sub{font-size:24px;color:var(--muted);letter-spacing:.02em}
+  .count{margin-top:46px;display:inline-flex;align-items:center;gap:16px;
+    padding:16px 34px;border-radius:999px;border:1px solid rgba(243,234,214,.18);
+    background:rgba(10,14,39,.4);backdrop-filter:blur(3px)}
+  .count .num{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:56px;color:var(--warm);
+    letter-spacing:.04em}
+  .count .lbl{font-family:'JetBrains Mono',monospace;font-size:15px;letter-spacing:.35em;
+    text-transform:uppercase;color:var(--muted)}
+
+  /* brand + socials */
+  .brand{position:absolute;top:56px;left:80px;z-index:6;font-family:'JetBrains Mono',monospace;
+    font-weight:700;font-size:26px;letter-spacing:.12em;color:var(--cream)}
+  .brand span{color:var(--orange)}
+  .socials{position:absolute;bottom:52px;left:0;right:0;z-index:6;display:flex;justify-content:center;
+    gap:26px;font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--muted)}
+  .socials b{color:var(--cream);font-weight:400}
+  .socials .s{color:var(--orange)}
+</style>
+</head>
+<body>
+  <div id="stage">
+    <div class="moon"></div>
+    <div class="shoot"></div>
+    <div class="horizon"></div>
+
+    <div class="cabin"><div class="win"></div></div>
+
+    <!-- foreground silhouette: hill, grass, lavender -->
+    <svg class="fg" viewBox="0 0 1920 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,200 C380,120 720,250 1050,190 C1380,130 1650,230 1920,180 L1920,420 L0,420 Z" fill="#171327"/>
+      <path d="M0,300 C420,250 760,330 1180,280 C1520,240 1750,320 1920,290 L1920,420 L0,420 Z" fill="#0d0a18"/>
+      <g stroke="#0a0712" stroke-width="5" stroke-linecap="round">
+        <path d="M120,420 C110,360 130,330 120,300"/>
+        <path d="M150,420 C160,370 140,340 155,310"/>
+        <path d="M1780,420 C1770,360 1790,330 1780,300"/>
+        <path d="M1810,420 C1820,365 1800,340 1815,315"/>
+      </g>
+      <!-- lavender sprig -->
+      <g transform="translate(250,300)">
+        <path d="M0,120 C-6,70 4,40 0,0" stroke="#0a0712" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g fill="#3a2a56">
+          <circle cx="0" cy="4" r="6"/><circle cx="-5" cy="18" r="6"/><circle cx="5" cy="18" r="6"/>
+          <circle cx="-5" cy="34" r="6"/><circle cx="5" cy="34" r="6"/><circle cx="0" cy="48" r="6"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="brand">SANFOR<span>_</span></div>
+
+    <div class="wrap">
+      <div class="tag"><span class="tdot"></span><span id="sessionTag">Tonight · Security deep-dive</span></div>
+      <h1>Starting soon</h1>
+      <p class="sub">Grab a cup — we begin shortly.</p>
+      <div class="count">
+        <span class="num" id="count">05:00</span>
+        <span class="lbl">until live</span>
+      </div>
+    </div>
+
+    <div class="socials">
+      <span class="s">YT</span> <b>/sanfor</b>
+      <span class="s">KICK</span> <b>/sanfor</b>
+      <span class="s">GH</span> <b>/Sanfor2004</b>
+      <b>sanfor2004.com</b>
+    </div>
+  </div>
+
+<script>
+/* ============== EDIT ME ==============
+   START_MINUTES : countdown length on load (minutes)
+   SESSION_LABEL : the line under the dot                     */
+const START_MINUTES = 5;
+const SESSION_LABEL  = "Tonight · Security deep-dive";
+/* ==================================== */
+
+document.getElementById('sessionTag').textContent = SESSION_LABEL;
+
+// scatter stars
+const stage = document.getElementById('stage');
+for (let i = 0; i < 130; i++){
+  const s = document.createElement('div');
+  s.className = 'star';
+  const sz = Math.random() * 2.4 + 1;
+  s.style.width = s.style.height = sz + 'px';
+  s.style.left = Math.random() * 1920 + 'px';
+  s.style.top = Math.random() * 640 + 'px';
+  s.style.setProperty('--d', (Math.random() * 3 + 2) + 's');
+  s.style.animationDelay = (Math.random() * 3) + 's';
+  stage.appendChild(s);
+}
+// a few fireflies low in the scene
+for (let i = 0; i < 7; i++){
+  const f = document.createElement('div');
+  f.className = 'fly';
+  f.style.left = (Math.random() * 1700 + 120) + 'px';
+  f.style.top = (Math.random() * 180 + 780) + 'px';
+  f.style.setProperty('--fd', (Math.random() * 6 + 9) + 's');
+  f.style.animationDelay = (Math.random() * 6) + 's';
+  stage.appendChild(f);
+}
+// countdown
+const end = Date.now() + START_MINUTES * 60 * 1000;
+const el = document.getElementById('count');
+function tick(){
+  let s = Math.max(0, Math.round((end - Date.now()) / 1000));
+  el.textContent = String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+  if (s === 0){ el.textContent = '00:00'; document.querySelector('.count .lbl').textContent = 'starting now'; return; }
+  setTimeout(tick, 250);
+}
+tick();
+</script>
+</body>
+</html>

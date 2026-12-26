@@ -1,0 +1,70 @@
+---
+// Menu dropdown (trigger + panel). For nav menus like Services.
+// Items go in the default slot, ideally <DropdownItem>. Keyboard + click-outside close.
+interface Props {
+  label: string;
+  align?: 'left' | 'right';
+  class?: string;
+}
+const { label, align = 'left', class: extra = '' } = Astro.props;
+---
+<div class:list={['relative inline-block', extra]} data-dropdown>
+  <button
+    type="button"
+    data-dd-trigger
+    aria-haspopup="menu"
+    aria-expanded="false"
+    class="inline-flex min-h-12 items-center gap-2 rounded-sm border border-ink px-5 text-base font-medium text-ink transition-colors hover:bg-ink hover:text-paper"
+  >
+    <slot name="label">{label}</slot>
+    <svg class="dd-chevron transition-transform" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+  <div
+    data-dd-panel
+    role="menu"
+    class:list={[
+      'absolute z-40 mt-2 hidden min-w-56 overflow-hidden rounded-sm border border-line bg-white py-1 shadow-sm',
+      align === 'right' ? 'right-0' : 'left-0',
+    ]}
+  >
+    <slot />
+  </div>
+</div>
+
+<script>
+  function initDropdowns() {
+    document.querySelectorAll('[data-dropdown]').forEach((dd) => {
+      const el = dd as HTMLElement;
+      if (el.dataset.ddReady) return;
+      el.dataset.ddReady = 'true';
+      const trigger = el.querySelector('[data-dd-trigger]') as HTMLElement | null;
+      const panel = el.querySelector('[data-dd-panel]') as HTMLElement | null;
+      const chevron = el.querySelector('.dd-chevron') as HTMLElement | null;
+      if (!trigger || !panel) return;
+      const open = () => {
+        panel.classList.remove('hidden');
+        trigger.setAttribute('aria-expanded', 'true');
+        if (chevron) chevron.style.transform = 'rotate(180deg)';
+      };
+      const close = () => {
+        panel.classList.add('hidden');
+        trigger.setAttribute('aria-expanded', 'false');
+        if (chevron) chevron.style.transform = '';
+      };
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        trigger.getAttribute('aria-expanded') === 'true' ? close() : open();
+      });
+      document.addEventListener('click', (e) => {
+        if (!el.contains(e.target as Node)) close();
+      });
+      el.addEventListener('keydown', (e) => {
+        if ((e as KeyboardEvent).key === 'Escape') { close(); trigger.focus(); }
+      });
+    });
+  }
+  initDropdowns();
+  document.addEventListener('astro:after-swap', initDropdowns);
+</script>

@@ -1,0 +1,14 @@
+---
+// Small filled status pill (distinct from Tag, which is a bordered label).
+interface Props {
+  tone?: 'ink' | 'primary' | 'muted';
+  class?: string;
+}
+const { tone = 'ink', class: extra = '' } = Astro.props;
+const tones = {
+  ink: 'bg-ink text-paper',
+  primary: 'bg-primary text-ink',
+  muted: 'bg-paper-deep text-graphite',
+};
+---
+<span class:list={['inline-flex min-h-6 items-center rounded-full px-2.5 text-xs font-medium', tones[tone], extra]}><slot /></span>
