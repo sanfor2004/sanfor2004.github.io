@@ -22,7 +22,7 @@ const { label, name, id = name, type = 'text', placeholder, value, prefix, requi
     <input
       id={id}
       name={name}
-      type={type}
+      type={type as any}
       placeholder={placeholder}
       value={value}
       required={required}
