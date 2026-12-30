@@ -1,9 +1,15 @@
 ---
-// Stripe-style Services mega-menu: hover (or click/focus) to open, chevron flips,
-// a multi-column panel drops down and the page behind blurs. The blur overlay lives
-// in Navbar as [data-smenu-blur]; this script toggles it.
-import { serviceMenu, site } from '../../data/site';
+// One drop-down menu of the top bar (About, Services, Applications): hover, click or keyboard to open, the chevron
+// flips and the page behind blurs. Items with an `image` show it on the right side while they are hovered or focused. The blur overlay lives in Navbar as [data-smenu-blur]; this script toggles it.
+import { site, type MenuColumn } from '../../data/site';
+import Tag from '../ui/Tag.astro';
 import ArrowUpRight from '../ui/ArrowUpRight.astro';
+interface Props { label: string; columns: MenuColumn[]; active?: boolean }
+const { label, columns, active = false } = Astro.props;
+const wide = columns.length > 1;
+const previews = columns.flatMap((c) => c.items).filter((it) => it.image);
+const size = previews.length ? 'menu-preview' : wide ? 'menu-wide' : 'menu-narrow';
+const external = (href: string) => href.startsWith('http');
 ---
 <div class="relative flex h-full items-center" data-smenu>
   <button
@@ -11,9 +17,9 @@ import ArrowUpRight from '../ui/ArrowUpRight.astro';
     data-smenu-trigger
     aria-expanded="false"
     aria-haspopup="true"
-    class="flex h-full items-center gap-1.5 whitespace-nowrap no-underline"
+    class:list={['flex h-full cursor-pointer items-center gap-1.5 whitespace-nowrap no-underline', active && 'border-b-2 border-primary']}
   >
-    Services
+    {label}
     <svg class="smenu-chevron transition-transform duration-200" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
@@ -21,19 +27,22 @@ import ArrowUpRight from '../ui/ArrowUpRight.astro';
 
   <div
     data-smenu-panel
-    class="invisible absolute left-0 top-full z-50 w-[min(44rem,92vw)] translate-y-1 opacity-0 transition-all duration-200"
+    class:list={['invisible absolute left-0 top-full z-50 translate-y-1 opacity-0 transition-all duration-200', size]}
   >
     <div class="overflow-hidden rounded-b-sm border border-line bg-paper shadow-lg">
-      <div class="grid grid-cols-2 gap-x-8 gap-y-7 p-7">
-        {serviceMenu.map((col) => (
+      <div class:list={[previews.length > 0 && 'grid grid-app-menu']}>
+      <div class:list={['grid gap-x-8 gap-y-7', wide ? 'grid-cols-2 p-7' : 'px-7 py-4']}>
+        {columns.map((col) => (
           <div>
-            <p class="mb-3 text-xs uppercase tracking-label text-muted">{col.heading}</p>
+            {col.heading && <p class="mb-3 text-xs uppercase tracking-label text-muted">{col.heading}</p>}
             <ul class="-mx-3 space-y-1">
               {col.items.map((it) => (
                 <li>
-                  <a href={it.href} class="group block rounded-sm px-3 py-2 no-underline transition-colors hover:bg-paper-deep">
+                  <a href={it.href} target={external(it.href) ? '_blank' : undefined} rel={external(it.href) ? 'noopener' : undefined}
+                    data-preview-for={it.image?.src} class="group block rounded-sm px-3 py-2 no-underline transition-colors hover:bg-paper-deep">
                     <span class="flex items-center gap-1.5 font-medium text-ink">
                       {it.label}
+                      {it.tag && <Tag>{it.tag}</Tag>}
                       <span class="translate-x-0 text-primary opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"><ArrowUpRight size={16} /></span>
                     </span>
                     <span class="mt-0.5 block text-sm text-graphite">{it.desc}</span>
@@ -44,10 +53,22 @@ import ArrowUpRight from '../ui/ArrowUpRight.astro';
           </div>
         ))}
       </div>
+      {previews.length > 0 && (
+        <div data-previews class="flex flex-col justify-center border-l border-line bg-paper-deep p-6">
+          {previews.map((it, i) => (
+            <figure data-preview={it.image!.src} hidden={i > 0}>
+              <img src={it.image!.src} alt={it.image!.alt} width="800" height="500" loading="lazy" decoding="async" class="w-full border border-line" />
+              <figcaption class="mt-3 text-sm text-muted">{it.label}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+      </div>
       <a
         href={site.bookCall}
         target="_blank"
         rel="noopener"
+        data-cta={`${label.toLowerCase()}_menu`}
         class="flex items-center justify-between gap-2 border-t border-line bg-paper-deep px-7 py-4 text-ui no-underline transition-colors hover:bg-ink hover:text-paper"
       >
         <span><b class="font-medium">Not sure what you need?</b> Book a free call.</span>
@@ -70,6 +91,8 @@ import ArrowUpRight from '../ui/ArrowUpRight.astro';
       let t: number | undefined;
       const open = () => {
         if (t) clearTimeout(t);
+        // Only one menu at a time: the others close as soon as this one opens.
+        document.dispatchEvent(new CustomEvent('smenu:open', { detail: el }));
         panel.classList.remove('invisible', 'opacity-0', 'translate-y-1');
         trigger.setAttribute('aria-expanded', 'true');
         if (chevron) chevron.style.transform = 'rotate(180deg)';
@@ -79,16 +102,32 @@ import ArrowUpRight from '../ui/ArrowUpRight.astro';
         panel.classList.add('invisible', 'opacity-0', 'translate-y-1');
         trigger.setAttribute('aria-expanded', 'false');
         if (chevron) chevron.style.transform = '';
-        blur?.classList.add('invisible', 'opacity-0');
+        // Keep the blur when another menu has just opened.
+        if (!document.querySelector('[data-smenu-trigger][aria-expanded="true"]')) blur?.classList.add('invisible', 'opacity-0');
       };
+      // Applications: the picture on the right follows the item under the mouse or the keyboard focus.
+      const figures = el.querySelectorAll<HTMLElement>('[data-preview]');
+      el.querySelectorAll<HTMLElement>('[data-preview-for]').forEach((link) => {
+        const show = () => figures.forEach((f) => { f.hidden = f.dataset.preview !== link.dataset.previewFor; });
+        link.addEventListener('mouseenter', show);
+        link.addEventListener('focus', show);
+      });
       const delayedClose = () => { t = window.setTimeout(close, 140); };
+      document.addEventListener('smenu:open', (e) => {
+        if ((e as CustomEvent).detail === el || trigger.getAttribute('aria-expanded') === 'false') return;
+        if (t) clearTimeout(t);
+        close();
+      });
 
       trigger.addEventListener('click', (e) => {
         e.stopPropagation();
         trigger.getAttribute('aria-expanded') === 'true' ? close() : open();
       });
-      el.addEventListener('mouseenter', open);
-      el.addEventListener('mouseleave', delayedClose);
+      // Touch screens send a fake mouseenter before the click, which would open and then close the menu.
+      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') open(); });
+      el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') delayedClose(); });
+      // Leaving the menu with the Tab key closes it.
+      el.addEventListener('focusout', (e) => { if (e.relatedTarget && !el.contains(e.relatedTarget as Node)) close(); });
       panel.addEventListener('mouseenter', () => { if (t) clearTimeout(t); });
       el.addEventListener('keydown', (e) => {
         if ((e as KeyboardEvent).key === 'Escape') { close(); trigger.focus(); }

@@ -4,8 +4,8 @@ Read this whole file before every task. It is the single source of truth.
 
 ## About the owner (as of 2026-10-10)
 - **Ahmed Abdelaziz Hanafy**, known as **Sanfor** (handle `sanfor2004`). Alexandria, Egypt.
-- Positioning everywhere: "Product-Minded Software Engineer (Backend, APIs & Automation)". Site tagline: "Backend & automation engineer".
-- Goal: freelance clients now; own startup (Zomzam) later.
+- Positioning everywhere: "Software Engineer (Full Stack, Application Security, AI Security)" (`site.role`). Site tagline: "Software & security engineer". Never claim security client work that has not happened.
+- Goal: freelance clients now.
 - Booking: https://cal.com/sanfor2004/free-call (Cal.com) everywhere. Calendly is retired: never use calendly.com.
 - Email: contact@sanfor2004.com (business, the only one on the site). Personal 2004.sanfor@gmail.com stays off the site.
 - Proof points, never inflate: at Skylimit LLC (2022 – 2026) built a lead-gen/loan platform from scratch: 5.4M+ leads, 53,000+ orders, $1.35M+ payments processed; Twilio/Plivo/Stripe handling 339,000+ messages and calls a month.
@@ -39,6 +39,7 @@ The live reference is the Sanfor2004 design system (Claude artifact). In code, t
 src/styles/global.css          tokens + base + named grids
 src/data/site.ts               nav, links, figures (paintings), stats, services, steps
 src/data/projects.ts           Work page list
+src/data/apps.ts               facts for the /applications/ pages (version, download link)
 src/data/case-studies.ts       client case studies (CaseStudy objects; empty fields = hidden blocks)
 src/data/articles.ts           reading time + date helpers
 src/content/articles/*.md      articles (files starting with _ are ignored; _template.md)
@@ -72,3 +73,4 @@ Search the repo for `<Placeholder`, `TODO` before adding new ones. Draft article
 - 2026-10-08: **Contact form removed** (it posted to `#`). Web3Forms was wired and tested, then dropped by the owner. /contact/ = Cal.com inline calendar (primary) + direct links. Add a form back only together with a real endpoint. Public email is now contact@sanfor2004.com everywhere (`site.email`).
 - 2026-11-05: **Search titles/descriptions** (Search Console: avg position 8.6, CTR 0.6%). `<title>` = page `seoTitle` as written, else `title — Sanfor2004` only when that fits in 60 chars, else `title` alone; og:title and breadcrumbs keep the human title. Articles carry `seoTitle` (main search term first, ≤ 60) and a 140–155 char description that says what the reader gets. `npm run verify` runs `check:seo` on dist/.
 - 2026-10-06: React Bits **Side Rays** tried and removed (with `ogl`): like Gradient Waves, a light-on-dark WebGL effect that reads as a grey veil on paper. Replaced by our own **GradientBand** (`ui/GradientBand.astro`): light peach/orange linear gradient rising from the bottom of the hero's left column, slowly drifting sideways. Pure CSS, tokens only, still under reduced motion. Hero text stays muted/graphite (≥5.4:1 measured over it).
+- 2026-12-30: **Applications menu** (`appMenu` in `site.ts`): items with an `image` show it on the right side of the menu while hovered or focused. Pictures: 800×500 WebP in `public/images/apps/`. Every top menu ends with the booking line (`about_menu`, `services_menu`, `applications_menu`). Download buttons sit in `[data-download]` and send the GA4 event `app_download`.

@@ -1,8 +1,10 @@
 export const site = {
   name: 'Sanfor2004',
   url: 'https://sanfor2004.com',
+  /** The one job title, used in the page data and the llms files. */
+  role: 'Software Engineer (Full Stack, Application Security, AI Security)',
   description:
-    'Backend, automation, AI integration and payments that save businesses hours of manual work. By Ahmed (Sanfor), Alexandria.',
+    'Secure web apps, APIs and automation that save businesses hours of manual work. By Ahmed (Sanfor), a software engineer in Alexandria.',
   email: 'contact@sanfor2004.com',
   bookCall: 'https://cal.com/sanfor2004/free-call',
   calLink: 'sanfor2004/free-call', // Cal.com embed: user/event
@@ -24,21 +26,22 @@ export const contact = {
   ],
 };
 
-export const nav: { label: string; href: string; short?: string; hasMenu?: boolean }[] = [
-  { label: 'About', href: '/about/' },
-  // Services opens a mega-menu (see serviceMenu); href is the fallback landing page.
-  { label: 'Services', short: 'Services', href: '/services/erp/', hasMenu: true },
-  { label: 'Work', href: '/projects/' },
-  { label: 'Articles', href: '/articles/' },
-  { label: 'Art', href: '/art/' },
-  { label: 'Links', href: '/links/' },
+/** `image` (800×500, public/images/apps/) shows on the right side of the menu while the item is hovered. */
+export type MenuItem = { label: string; desc: string; href: string; tag?: string; image?: { src: string; alt: string } };
+export type MenuColumn = { heading?: string; items: MenuItem[] };
+
+/** About menu: everything about me and what I made. */
+export const aboutMenu: MenuColumn[] = [
+  { items: [
+    { label: 'About me', desc: 'Who I am, and how I build and secure software', href: '/about/' },
+    { label: 'Work', desc: 'Client projects, products and open source', href: '/projects/' },
+    { label: 'Articles', desc: 'Backend, security and design patterns', href: '/articles/' },
+    { label: 'Art', desc: 'My paintings and drawings', href: '/art/' },
+  ]},
 ];
 
-/**
- * Services mega-menu columns. Each item needs its own page over time; until then
- * they point at the ERP services page (and Articles for the security track).
- */
-export const serviceMenu: { heading: string; items: { label: string; desc: string; href: string }[] }[] = [
+/** Services menu. Every item has its own page. */
+export const serviceMenu: MenuColumn[] = [
   { heading: 'What I build', items: [
     { label: 'Backend & APIs', desc: 'Laravel, Django & Node that stay fast under real traffic', href: '/services/backend/' },
     { label: 'Automation', desc: 'Copy-paste work turned into pipelines that run themselves', href: '/services/automation/' },
@@ -47,8 +50,32 @@ export const serviceMenu: { heading: string; items: { label: string; desc: strin
   ]},
   { heading: 'Specialties', items: [
     { label: 'ERP integration', desc: 'Odoo, SAP, Dynamics 365 & NetSuite', href: '/services/erp/' },
-    { label: 'Security — explain & defend', desc: 'How real bugs worked, and how to detect & patch them', href: '/articles/' },
+    { label: 'Application security', desc: 'Your app checked the way an attacker would do it', href: '/services/security/' },
   ]},
+];
+
+/** Applications menu: things people can use. Items without their own page go to GitHub. */
+export const appMenu: MenuColumn[] = [
+  { items: [
+    { label: 'Sanfor RR Roulette', tag: 'Community', desc: 'A free guide for the roulette in ROB RUN, with the real odds', href: '/applications/rr-roulette/',
+      image: { src: '/images/apps/rr-roulette.webp', alt: 'Sanfor RR Roulette: the app window over the roulette table of the game, with the picks marked' } },
+    { label: '360Vision', desc: 'A studio for 360° property tours, with hotspots and floor plans', href: 'https://github.com/sanfor2004/360vision',
+      image: { src: '/images/apps/360vision.webp', alt: '360Vision: a living room in the tour editor, with the settings and the floor plan on the right' } },
+    { label: 'Mint Woodland Pet', desc: 'A pixel-art pet that lives on your Windows desktop', href: 'https://github.com/sanfor2004/mint-woodland-pet',
+      image: { src: '/images/apps/mint-woodland-pet.webp', alt: 'Mint Woodland Pet: a green pixel-art creature with a flower, in a sunny forest' } },
+    { label: 'XGS', desc: 'Search with Google dorks, on normal and onion sites', href: 'https://github.com/sanfor2004/XGS',
+      image: { src: '/images/apps/xgs.webp', alt: 'XGS: the start menu of the tool in a black terminal' } },
+    { label: 'XCVE', desc: 'Look up a known security hole by its CVE number', href: 'https://github.com/sanfor2004/XCVE',
+      image: { src: '/images/apps/xcve.webp', alt: 'XCVE: the start menu of the tool in a black terminal' } },
+  ]},
+];
+
+/** Top menu. An item with a `menu` opens on hover, click or keyboard; the others are plain links. */
+export const nav: { label: string; href?: string; menu?: MenuColumn[] }[] = [
+  { label: 'About', menu: aboutMenu },
+  { label: 'Services', menu: serviceMenu },
+  { label: 'Applications', menu: appMenu },
+  { label: 'Links', href: '/links/' },
 ];
 
 export const footerLinks = [
@@ -158,6 +185,7 @@ export const services = [
   { title: 'Automation', desc: 'Spreadsheet and copy-paste work, turned into pipelines that run themselves.' },
   { title: 'AI integration', desc: 'LLMs wired into real workflows, with guardrails, not demos.' },
   { title: 'Payments', desc: 'Checkout, subscriptions and payouts that reconcile to the cent.' },
+  { title: 'Application security', desc: 'Logins, permissions, inputs and AI features, checked the way an attacker would.' },
 ];
 
 export const steps = [

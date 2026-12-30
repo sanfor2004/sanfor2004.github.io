@@ -1,4 +1,5 @@
 ---
+import { serviceMenu } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Eyebrow from '../components/ui/Eyebrow.astro';
 import Button from '../components/ui/Button.astro';
@@ -34,7 +35,7 @@ const textTokens = [
 ];
 const typeScale = ['text-5xl', 'text-4xl', 'text-3xl', 'text-2xl', 'text-xl', 'text-lg', 'text-base', 'text-sm'];
 ---
-<BaseLayout title="UI Kit" seoTitle="UI Kit — Sanfor2004" description="Component and token reference for the Sanfor2004 design system." chrome={false} cta={false} sticky={false}>
+<BaseLayout title="UI Kit" seoTitle="UI Kit — Sanfor2004" description="Component and token reference for the Sanfor2004 design system: colours, type, buttons, cards, menus and the pieces used on the site and stream." chrome={false} cta={false} sticky={false}>
   <div class="px-6 py-14 md:px-10">
     <Eyebrow dot tone="primary">Sanfor2004 / Design system</Eyebrow>
     <h1 class="mt-4 font-display text-h1">UI Kit</h1>
@@ -224,7 +225,7 @@ const typeScale = ['text-5xl', 'text-4xl', 'text-3xl', 'text-2xl', 'text-xl', 't
       <p class="mt-3 max-w-copy text-base text-graphite">The Stripe-style dropdown used in the site navbar. Hover or click "Services": the chevron flips, a two-column panel drops, and the page blurs behind it.</p>
       <div class="mt-8 flex h-14 items-center gap-8 rounded-sm border border-line bg-paper px-6 text-ui">
         <span class="font-display font-bold">Sanfor2004</span>
-        <ServicesMenu />
+        <ServicesMenu label="Services" columns={serviceMenu} />
         <span class="text-muted">Work</span>
         <span class="text-muted">Articles</span>
       </div>

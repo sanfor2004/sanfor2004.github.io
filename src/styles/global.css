@@ -108,3 +108,17 @@
   }
 }
 @keyframes caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+/* Drop-down panels of the top menu (layout/ServicesMenu). */
+@utility menu-wide { width: min(44rem, 92vw);
+  /* Small laptops and tablets: pull the panel back so it stays on the screen. */
+  @media (max-width: 75rem) { margin-left: -18rem; }
+}
+@utility menu-narrow { width: min(24rem, 92vw); }
+/* Applications: the list on the left, the picture of the hovered app on the right. */
+@utility menu-preview { width: min(52rem, 92vw); margin-left: -14rem;
+  @media (max-width: 75rem) { margin-left: -22rem; }
+}
+@utility grid-app-menu { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+/* Phone menu: scrolls by itself when it is longer than the screen. */
+@utility menu-mobile { max-height: calc(100dvh - 3.5rem); overflow-y: auto; overscroll-behavior: contain; }

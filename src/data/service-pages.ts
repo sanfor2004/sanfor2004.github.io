@@ -66,4 +66,20 @@ export const servicePages: {
       { h: 'Payouts', p: 'Marketplace and multi-party payouts done correctly.' },
     ],
   },
+  {
+    slug: 'security',
+    label: 'Application security',
+    eyebrow: 'Services · Application security',
+    title: 'Your app, checked by someone who also builds them.',
+    intro:
+      'I read your code the way an attacker would: logins, permissions, inputs, payments and AI features. You get each problem in plain words, with the fix.',
+    includes: [
+      { h: 'Code review', p: 'The risky parts first: who can log in, who can see what, and where the money moves.' },
+      { h: 'Inputs & uploads', p: 'Forms, files and API calls that can carry an attack, checked and cleaned.' },
+      { h: 'AI features', p: 'Limits on what a model can read and do, so a clever message can not take it over.' },
+      { h: 'Packages & settings', p: 'Old libraries with known holes, open settings and secrets left in the code.' },
+      { h: 'Fixes, not only a list', p: 'I write the fix as well, and a test so the problem does not come back.' },
+      { h: 'Honest limits', p: 'A review finds a lot, never everything. You will know what was checked and what was not.' },
+    ],
+  },
 ];

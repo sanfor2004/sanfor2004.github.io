@@ -1,6 +1,6 @@
 # sanfor2004.com
 
-Personal site and portfolio of **Ahmed Abdelaziz Hanafy (Sanfor)**, a product-minded backend and automation engineer based in Alexandria, Egypt. Live at [sanfor2004.com](https://sanfor2004.com).
+Personal site and portfolio of **Ahmed Abdelaziz Hanafy (Sanfor)**, a software engineer (full stack, application security, AI security) based in Alexandria, Egypt. Live at [sanfor2004.com](https://sanfor2004.com).
 
 Built with Astro 7, Tailwind CSS v4 and a few React islands. Static output, hosted on GitHub Pages.
 

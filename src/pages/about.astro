@@ -16,26 +16,27 @@ const timeline = [
 ];
 const skills = [
   { group: 'Backend', items: ['PHP · Laravel', 'Python · Django', 'Node.js', 'PostgreSQL', 'MySQL', 'MongoDB'] },
+  { group: 'Security', items: ['Application security', 'AI security', 'Code review', 'CVE research', 'Recon tools'] },
   { group: 'Automation & AI', items: ['Twilio', 'Plivo', 'Telnyx', 'Stripe', 'Queues & workers', 'LLM integration'] },
   { group: 'Infra', items: ['Docker', 'AWS', 'GCP', 'Linux', 'CI/CD'] },
   { group: 'Frontend', items: ['TypeScript', 'React', 'Next.js', 'Astro', 'Three.js'] },
 ];
 const beyond = [
   { title: 'Art', desc: 'Paintings and drawings, on the Art page and Behance.', href: '/art/' },
-  { title: 'Writing', desc: 'Backend, automation and design patterns, here and on DEV.', href: '/articles/' },
+  { title: 'Writing', desc: 'Backend, security and design patterns, here and on DEV.', href: '/articles/' },
   { title: 'Community', desc: 'A Discord server of about 450 people, run with my own C++ bot.', href: '/links/' },
 ];
 ---
 <BaseLayout
   title="About"
-  seoTitle="About Ahmed (Sanfor): Backend & Automation Engineer, Egypt"
-  description="Ahmed (Sanfor), a product-minded backend and automation engineer in Alexandria, Egypt: from Fiverr freelancing to a lead-gen platform with 5.4M+ leads."
+  seoTitle="About Ahmed (Sanfor): Software & Security Engineer"
+  description="Ahmed (Sanfor), a software engineer in Alexandria, Egypt, working in full stack and application security. Built a platform that processed 5.4M+ leads."
 >
   <section class="flex flex-wrap border-b border-line">
     <div class="flex min-w-0 grow basis-140 flex-col gap-7 px-5 pt-16 pb-16 md:border-r md:border-line md:px-8 md:pt-24">
       <Eyebrow>About · Alexandria, Egypt</Eyebrow>
-      <h1 class="max-w-head-sm text-h1 tracking-tighter">Product-minded engineer. Painter on the side.</h1>
-      <p class="max-w-copy text-lg font-light text-graphite">I'm Ahmed, known online as Sanfor. For about five years I've built the backend side of businesses: APIs, automation, telephony and payments, the systems that quietly do the work so people don't have to.</p>
+      <h1 class="max-w-head-sm text-h1 tracking-tighter">Software and security engineer. Painter on the side.</h1>
+      <p class="max-w-copy text-lg font-light text-graphite">I'm Ahmed, known online as Sanfor. I build secure web apps, APIs and automation. I started in cyber security, then spent about five years building software for clients. Now I do both: I write the software, and I look for the ways it can be broken.</p>
       <div class="flex flex-wrap gap-4">
         <Button href={site.linkedin} variant="outline" arrow>View my LinkedIn</Button>
         <Button href={site.bookCall} cta="about">Book a free call</Button>
@@ -51,12 +52,12 @@ const beyond = [
   <section class="grid gap-12 border-b border-line px-5 py-24 md:grid-cols-2 md:px-8">
     <div class="flex flex-col gap-4">
       <Eyebrow>How I got here</Eyebrow>
-      <h2 class="max-w-head text-h2 tracking-tight">From Fiverr gigs to systems that run whole businesses.</h2>
+      <h2 class="max-w-head text-h2 tracking-tight">From cyber security to building software, and now both.</h2>
     </div>
     <div class="flex flex-col gap-5 text-md font-light leading-read text-graphite">
-      <p class="max-w-read">I started freelancing on Fiverr, building custom software and automation for more than ten international clients, and kept a 5-star rating doing it.</p>
+      <p class="max-w-read">I started in cyber security. My open source tools XGS, for recon, and XCVE, for looking up known bugs, come from that side. Then I began freelancing on Fiverr, building custom software and automation for more than ten international clients, and kept a 5-star rating doing it.</p>
       <p class="max-w-read">Then I joined Skylimit LLC, a Sacramento company, as a remote full-stack engineer. I built their lead-generation and loan platform from scratch: calls, SMS and IVR through Twilio and Plivo, payments through Stripe, data cleaning and reporting. It processed over 5.4 million leads and 53,000 orders.</p>
-      <p class="max-w-read">Today I take on client work in backend, automation and AI integration. I'm also finishing a Business Information Systems degree at Alexandria University.</p>
+      <p class="max-w-read">Today I focus on full stack development, application security and AI security, and I take on client work in software, automation and AI integration. I'm also finishing a Business Information Systems degree at Alexandria University.</p>
     </div>
   </section>
 
@@ -73,7 +74,7 @@ const beyond = [
 
   <section class="border-b border-line">
     <h2 class="px-5 pt-16 pb-8 text-h2 tracking-tight md:px-8">What I work with</h2>
-    <div class="grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid border-t border-line sm:grid-cols-2 lg:grid-cols-5">
       {skills.map((s) => (
         <div class="flex flex-col gap-4 border-b border-line p-8 sm:border-r lg:border-b-0">
           <span class="font-display text-xl font-semibold">{s.group}</span>

@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import { site, services, steps, stats, statsNote, clients } from '../data/site';
 import { erpPlatforms, erpTiers, erpFaqs } from '../data/erp-services';
 import { projects } from '../data/projects';
+import { rrRoulette } from '../data/apps';
 import { skylimit, erateapp } from '../data/case-studies';
 
 export async function GET(_context: APIContext) {
@@ -15,13 +16,13 @@ export async function GET(_context: APIContext) {
   const lines: string[] = [
     `# ${site.name} — Full Context for Generative & Answer Engines`,
     '',
-    `> Product-Minded Software Engineer (Backend, APIs & Automation) in ${site.location}. ${site.description}`,
+    `> ${site.role} in ${site.location}. ${site.description}`,
     '',
     '## 1. Identity & Verified Proof Points',
     '',
     '- **Full Name**: Ahmed Abdelaziz Hanafy',
     '- **Known As**: Sanfor (`sanfor2004`)',
-    '- **Role**: Product-Minded Software Engineer (Backend, APIs & Automation)',
+    `- **Role**: ${site.role}`,
     '- **Location**: Alexandria, Egypt',
     `- **Booking**: ${site.bookCall}`,
     `- **Email**: ${site.email}`,
@@ -79,6 +80,13 @@ export async function GET(_context: APIContext) {
       return `- **${p.title}** (${p.subtitle} · ${p.category}): ${p.result} | Stack: ${p.tags.join(', ')} | URL: ${link}`;
     }),
     '',
+    `### ${rrRoulette.name}, ${rrRoulette.edition} edition (${site.url}/applications/rr-roulette/)`,
+    `- **What it is**: a free Windows app for the roulette in the game ROB RUN. Version ${rrRoulette.version}.`,
+    `- **Download**: ${rrRoulette.download}`,
+    `- **Code**: ${rrRoulette.repo}`,
+    ...rrRoulette.parts.flatMap((part) => part.features.map((f) => `- **${f.h}**: ${f.p}`)),
+    '',
+    ...rrRoulette.faqs.flatMap((f) => [`**Q: ${f.q}**`, `A: ${f.a}`, '']),
     '## 7. Published Technical Articles (Full Text)',
     '',
     ...articles.flatMap((a) => [

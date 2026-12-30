@@ -27,7 +27,7 @@ const { title, seoTitle, description = site.description, ogImage = '/og/default.
 // the " — Sanfor2004" suffix is added only when it still fits. og:title keeps the human title.
 const TITLE_MAX = 60;
 const suffix = ` — ${site.name}`;
-const defaultTitle = `${site.name} — Backend & automation engineer`;
+const defaultTitle = `${site.name} — Software & security engineer`;
 const humanTitle = title ? `${title}${suffix}` : defaultTitle;
 const fullTitle = seoTitle
   ?? (title ? ([...humanTitle].length <= TITLE_MAX ? humanTitle : title) : defaultTitle);
@@ -92,7 +92,7 @@ const breadcrumbItems = [
           "@id": `${site.url}/#person`,
           "name": "Ahmed Abdelaziz Hanafy",
           "alternateName": ["Sanfor", "sanfor2004"],
-          "jobTitle": "Product-Minded Software Engineer (Backend, APIs & Automation)",
+          "jobTitle": site.role,
           "description": site.description,
           "url": site.url,
           "email": `mailto:${site.email}`,
@@ -103,6 +103,9 @@ const breadcrumbItems = [
             "addressCountry": "EG"
           },
           "knowsAbout": [
+            "Full Stack Development",
+            "Application Security",
+            "AI Security",
             "Backend Engineering",
             "API Development",
             "Systems Integration",
