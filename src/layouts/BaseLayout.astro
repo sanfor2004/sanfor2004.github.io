@@ -20,9 +20,10 @@ interface Props {
   ogImage?: string;
   cta?: boolean;   // final "Have manual work eating your week?" band
   chrome?: boolean; // navbar + sticky CTA (off for /links/)
+  noindex?: boolean; // keep the page out of search (/kit/)
   sticky?: boolean; // phone sticky "Book a call" bar (off on /contact/, where the calendar is the page)
 }
-const { title, seoTitle, description = site.description, ogImage = '/og/default.png', cta = true, chrome = true, sticky = true } = Astro.props;
+const { title, seoTitle, description = site.description, ogImage = '/og/default.png', cta = true, chrome = true, sticky = true, noindex = false } = Astro.props;
 // Google cuts titles off around 60 characters. A page's seoTitle wins as written; otherwise
 // the " — Sanfor2004" suffix is added only when it still fits. og:title keeps the human title.
 const TITLE_MAX = 60;
@@ -59,6 +60,7 @@ const breadcrumbItems = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <!-- Favicon from the logo mark: .ico (16/32/48) for older browsers and search results, SVG for the rest. -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />

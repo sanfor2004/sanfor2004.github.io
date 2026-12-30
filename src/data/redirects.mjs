@@ -1,7 +1,7 @@
 // Old URLs from the previous site (pre-redesign, origin/main as of 2026-10-06) -> their new home.
 // Keeps search results, bookmarks and shared links working. Generated once from that site's
 // routes; it's a snapshot, so new content never needs adding here.
-export const legacyRedirects = {
+const oldPages = {
   "/blog": "/articles/",
   "/blog/360vision-nextjs-virtual-tour-studio": "/articles/360vision-nextjs-virtual-tour-studio/",
   "/blog/ai-reference-review-loops-mint-woodland-pet": "/articles/ai-reference-review-loops-mint-woodland-pet/",
@@ -155,4 +155,20 @@ export const legacyRedirects = {
   "/tags/windows-development": "/articles/",
   "/testblog": "/",
   "/ui-kit": "/",
+};
+
+// Google also has the old tag pages under /blog/<tag>/ (Search Console, 2026-12-30: 27 not found).
+const oldBlogTags = Object.fromEntries(
+  Object.entries(oldPages)
+    .filter(([from]) => from.startsWith('/tags/'))
+    .map(([from, to]) => [from.replace('/tags/', '/blog/'), to]),
+);
+
+export const legacyRedirects = {
+  ...oldPages,
+  ...oldBlogTags,
+  "/blog/360vision": "/articles/360vision-nextjs-virtual-tour-studio/",
+  "/blog/mint-woodland-pet": "/articles/ai-reference-review-loops-mint-woodland-pet/",
+  "/projects/360-vision": "/articles/360vision-nextjs-virtual-tour-studio/",
+  "/articles/building-a-technical-learning-loop": "/articles/",
 };
