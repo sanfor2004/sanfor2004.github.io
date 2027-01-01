@@ -1,3 +1,5 @@
+import type { LinkIcon } from './link-icons';
+
 export const site = {
   name: 'Sanfor2004',
   url: 'https://sanfor2004.com',
@@ -26,17 +28,16 @@ export const contact = {
   ],
 };
 
-/** `image` (800×500, public/images/apps/) shows on the right side of the menu while the item is hovered. */
-export type MenuItem = { label: string; desc: string; href: string; tag?: string; image?: { src: string; alt: string } };
+/** `image` (800×500, public/images/apps/), `about` and `tags` fill the right side of the menu. The first item shows when the menu opens. */
+export type MenuItem = { label: string; desc: string; href: string; tag?: string; image?: { src: string; alt: string }; about?: string; tags?: string[] };
 export type MenuColumn = { heading?: string; items: MenuItem[] };
 
 /** About menu: everything about me and what I made. */
 export const aboutMenu: MenuColumn[] = [
   { items: [
     { label: 'About me', desc: 'Who I am, and how I build and secure software', href: '/about/' },
-    { label: 'Work', desc: 'Client projects, products and open source', href: '/projects/' },
-    { label: 'Articles', desc: 'Backend, security and design patterns', href: '/articles/' },
-    { label: 'Art', desc: 'My paintings and drawings', href: '/art/' },
+    { label: 'My work', desc: 'Client projects, products and open source', href: '/projects/' },
+    { label: 'My art', desc: 'My paintings and drawings', href: '/art/' },
   ]},
 ];
 
@@ -58,15 +59,20 @@ export const serviceMenu: MenuColumn[] = [
 export const appMenu: MenuColumn[] = [
   { items: [
     { label: 'Sanfor RR Roulette', tag: 'Community', desc: 'A free guide for the roulette in ROB RUN, with the real odds', href: '/applications/rr-roulette/',
-      image: { src: '/images/apps/rr-roulette.webp', alt: 'Sanfor RR Roulette: the app window over the roulette table of the game, with the picks marked' } },
+      image: { src: '/images/apps/rr-roulette.webp', alt: 'Sanfor RR Roulette: the app window over the roulette table of the game, with the picks marked' },
+      about: 'It watches the roulette table in ROB RUN for you. It saves every spin, shows the true chance of every bet, and plans your bet sizes with a loss limit. No bet beats the house, and the app says so.', tags: ['Free', 'Windows', '7 languages'] },
     { label: '360Vision', desc: 'A studio for 360° property tours, with hotspots and floor plans', href: 'https://github.com/sanfor2004/360vision',
-      image: { src: '/images/apps/360vision.webp', alt: '360Vision: a living room in the tour editor, with the settings and the floor plan on the right' } },
+      image: { src: '/images/apps/360vision.webp', alt: '360Vision: a living room in the tour editor, with the settings and the floor plan on the right' },
+      about: 'Turn 360° photos into a tour people can walk through. Link the rooms with hotspots, add a floor plan, and let visitors look around. It runs on your own computer, with no account.', tags: ['Next.js', 'Three.js'] },
     { label: 'Mint Woodland Pet', desc: 'A pixel-art pet that lives on your Windows desktop', href: 'https://github.com/sanfor2004/mint-woodland-pet',
-      image: { src: '/images/apps/mint-woodland-pet.webp', alt: 'Mint Woodland Pet: a green pixel-art creature with a flower, in a sunny forest' } },
+      image: { src: '/images/apps/mint-woodland-pet.webp', alt: 'Mint Woodland Pet: a green pixel-art creature with a flower, in a sunny forest' },
+      about: 'A small creature that sits at the edge of your desktop. Pet it, drag it around and chat with it. It has eleven moods and its own little conversations. It works without internet, and needs no account.', tags: ['Windows', 'C++'] },
     { label: 'XGS', desc: 'Search with Google dorks, on normal and onion sites', href: 'https://github.com/sanfor2004/XGS',
-      image: { src: '/images/apps/xgs.webp', alt: 'XGS: the start menu of the tool in a black terminal' } },
+      image: { src: '/images/apps/xgs.webp', alt: 'XGS: the start menu of the tool in a black terminal' },
+      about: 'Google dorks are search commands that find pages normal searches miss. XGS runs them from your terminal, on normal and .onion sites, with a list of ready dorks to learn from.', tags: ['Python', 'Security'] },
     { label: 'XCVE', desc: 'Look up a known security hole by its CVE number', href: 'https://github.com/sanfor2004/XCVE',
-      image: { src: '/images/apps/xcve.webp', alt: 'XCVE: the start menu of the tool in a black terminal' } },
+      image: { src: '/images/apps/xcve.webp', alt: 'XCVE: the start menu of the tool in a black terminal' },
+      about: "Every known security hole has a CVE number. Type the number in your terminal, and XCVE gets the details from the official CVE list, so you don't have to search for it by hand.", tags: ['Python', 'Security'] },
   ]},
 ];
 
@@ -75,7 +81,7 @@ export const nav: { label: string; href?: string; menu?: MenuColumn[] }[] = [
   { label: 'About', menu: aboutMenu },
   { label: 'Services', menu: serviceMenu },
   { label: 'Applications', menu: appMenu },
-  { label: 'Links', href: '/links/' },
+  { label: 'Blog', href: '/articles/' }, // the address stays /articles/: Google and shared links use it
 ];
 
 export const footerLinks = [
@@ -86,38 +92,42 @@ export const footerLinks = [
   { label: 'YouTube', href: 'https://youtube.com/@sanfor2004' },
 ];
 
-export const linkGroups = [
+/** /links/ rows. `icon` is a key of link-icons.ts. */
+export const linkGroups: { name: string; links: { label: string; href: string; icon: LinkIcon }[] }[] = [
   { name: 'Freelance', links: [
-    { label: 'Upwork', href: site.upwork },
-    { label: 'Contra', href: site.contra },
-    { label: 'Cal.com', href: site.bookCall },
+    { label: 'Upwork', icon: 'upwork', href: site.upwork },
+    { label: 'Contra', icon: 'briefcase', href: site.contra },
+    { label: 'Cal.com', icon: 'calendar', href: site.bookCall },
   ]},
   { name: 'Live', links: [
-    { label: 'YouTube — Live', href: 'https://youtube.com/@sanfor2004/streams' },
+    { label: 'YouTube — Live', icon: 'youtube', href: 'https://youtube.com/@sanfor2004/streams' },
+    { label: 'Kick', icon: 'kick', href: 'https://kick.com/sanfor2004-official' },
+    { label: 'Twitch', icon: 'twitch', href: 'https://www.twitch.tv/sanfor2004_official' },
   ]},
   { name: 'Writing', links: [
-    { label: 'DEV', href: 'https://dev.to/sanfor2004' },
-    { label: 'Medium', href: 'https://medium.com/@Sanfor2004' },
+    { label: 'DEV', icon: 'devdotto', href: 'https://dev.to/sanfor2004' },
+    { label: 'Medium', icon: 'medium', href: 'https://medium.com/@Sanfor2004' },
   ]},
   { name: 'Founder & tech', links: [
-    { label: 'GitHub', href: 'https://github.com/sanfor2004' },
-    { label: 'Product Hunt', href: 'https://producthunt.com/@sanfor2004' },
-    { label: 'Indie Hackers', href: 'https://indiehackers.com/sanfor2004' },
-    { label: 'Stack Overflow', href: 'https://stackoverflow.com/users/33080645/ahmed-abdelaziz-sanfor' },
-    { label: 'TryHackMe', href: 'https://tryhackme.com/p/sanfor2004' },
+    { label: 'GitHub', icon: 'github', href: 'https://github.com/sanfor2004' },
+    { label: 'Product Hunt', icon: 'producthunt', href: 'https://producthunt.com/@sanfor2004' },
+    { label: 'Indie Hackers', icon: 'indiehackers', href: 'https://indiehackers.com/sanfor2004' },
+    { label: 'Stack Overflow', icon: 'stackoverflow', href: 'https://stackoverflow.com/users/33080645/ahmed-abdelaziz-sanfor' },
+    { label: 'TryHackMe', icon: 'tryhackme', href: 'https://tryhackme.com/p/sanfor2004' },
   ]},
   { name: 'Design & video', links: [
-    { label: 'Behance', href: 'https://be.net/sanfor2004' },
-    { label: 'Pinterest', href: 'https://www.pinterest.com/Sanfor2004/' },
-    { label: 'YouTube', href: 'https://youtube.com/@sanfor2004' },
+    { label: 'Behance', icon: 'behance', href: 'https://be.net/sanfor2004' },
+    { label: 'Pinterest', icon: 'pinterest', href: 'https://www.pinterest.com/Sanfor2004/' },
+    { label: 'YouTube', icon: 'youtube', href: 'https://youtube.com/@sanfor2004' },
   ]},
   { name: 'Social', links: [
-    { label: 'LinkedIn', href: site.linkedin },
-    { label: 'X', href: 'https://x.com/Sanfor2004_' },
-    { label: 'Instagram', href: 'https://instagram.com/sanfor2004.official' },
-    { label: 'Threads', href: 'https://threads.com/@sanfor2004.official' },
-    { label: 'Bluesky', href: 'https://bsky.app/profile/sanfor2004.com' },
-    { label: 'Reddit', href: 'https://reddit.com/user/sanfor2004' },
+    { label: 'Discord server', icon: 'discord', href: 'https://discord.gg/V49uFkte44' },
+    { label: 'LinkedIn', icon: 'linkedin', href: site.linkedin },
+    { label: 'X', icon: 'x', href: 'https://x.com/Sanfor2004_' },
+    { label: 'Instagram', icon: 'instagram', href: 'https://instagram.com/sanfor2004.official' },
+    { label: 'Threads', icon: 'threads', href: 'https://threads.com/@sanfor2004.official' },
+    { label: 'Bluesky', icon: 'bluesky', href: 'https://bsky.app/profile/sanfor2004.com' },
+    { label: 'Reddit', icon: 'reddit', href: 'https://reddit.com/user/sanfor2004' },
   ]},
 ];
 
@@ -181,11 +191,11 @@ export const clients = [
 ];
 
 export const services = [
-  { title: 'Backend & APIs', desc: 'Laravel, Django and Node services that stay fast under real traffic.' },
-  { title: 'Automation', desc: 'Spreadsheet and copy-paste work, turned into pipelines that run themselves.' },
-  { title: 'AI integration', desc: 'LLMs wired into real workflows, with guardrails, not demos.' },
-  { title: 'Payments', desc: 'Checkout, subscriptions and payouts that reconcile to the cent.' },
-  { title: 'Application security', desc: 'Logins, permissions, inputs and AI features, checked the way an attacker would.' },
+  { title: 'Backend & APIs', desc: 'Laravel, Django and Node services that stay fast under real traffic.', href: '/services/backend/' },
+  { title: 'Automation', desc: 'Spreadsheet and copy-paste work, turned into pipelines that run themselves.', href: '/services/automation/' },
+  { title: 'AI integration', desc: 'LLMs wired into real workflows, with guardrails, not demos.', href: '/services/ai/' },
+  { title: 'Payments', desc: 'Checkout, subscriptions and payouts that reconcile to the cent.', href: '/services/payments/' },
+  { title: 'Application security', desc: 'Logins, permissions, inputs and AI features, checked the way an attacker would.', href: '/services/security/' },
 ];
 
 export const steps = [

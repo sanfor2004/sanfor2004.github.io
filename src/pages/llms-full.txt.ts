@@ -87,7 +87,7 @@ export async function GET(_context: APIContext) {
     ...rrRoulette.parts.flatMap((part) => part.features.map((f) => `- **${f.h}**: ${f.p}`)),
     '',
     ...rrRoulette.faqs.flatMap((f) => [`**Q: ${f.q}**`, `A: ${f.a}`, '']),
-    '## 7. Published Technical Articles (Full Text)',
+    '## 7. Blog (Full Text)',
     '',
     ...articles.flatMap((a) => [
       '---',

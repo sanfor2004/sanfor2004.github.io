@@ -22,7 +22,7 @@ const skills = [
   { group: 'Frontend', items: ['TypeScript', 'React', 'Next.js', 'Astro', 'Three.js'] },
 ];
 const beyond = [
-  { title: 'Art', desc: 'Paintings and drawings, on the Art page and Behance.', href: '/art/' },
+  { title: 'My art', desc: 'Paintings and drawings, on my art page and Behance.', href: '/art/' },
   { title: 'Writing', desc: 'Backend, security and design patterns, here and on DEV.', href: '/articles/' },
   { title: 'Community', desc: 'A Discord server of about 450 people, run with my own C++ bot.', href: '/links/' },
 ];
@@ -78,7 +78,7 @@ const beyond = [
       {skills.map((s) => (
         <div class="flex flex-col gap-4 border-b border-line p-8 sm:border-r lg:border-b-0">
           <span class="font-display text-xl font-semibold">{s.group}</span>
-          <div class="flex flex-wrap gap-2">{s.items.map((i) => <Tag>{i}</Tag>)}</div>
+          <div class="flex flex-wrap gap-2">{s.items.map((i) => <Tag quiet>{i}</Tag>)}</div>
         </div>
       ))}
     </div>

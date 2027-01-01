@@ -43,7 +43,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <Eyebrow>What I do · {pad(services.length)}</Eyebrow>
       <h2 class="max-w-head-lg text-h2-lg tracking-tight"><SplitText client:visible text="I build the machine. Then it runs without you." /></h2>
       <div class="flex flex-col">
-        {services.map((s, i) => <ServiceRow num={pad(i + 1)} title={s.title} desc={s.desc} />)}
+        {services.map((s, i) => <ServiceRow num={pad(i + 1)} title={s.title} desc={s.desc} href={s.href} />)}
       </div>
     </section>
 

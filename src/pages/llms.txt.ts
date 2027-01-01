@@ -67,7 +67,7 @@ export async function GET(_context: APIContext) {
         `- [${p.title}](${p.href}) (${p.subtitle}): ${p.result} (Stack: ${p.tags.join(', ')})`
     ),
     '',
-    '## Technical Articles',
+    '## Blog',
     '',
     ...articles.map(
       (a) =>
@@ -82,7 +82,7 @@ export async function GET(_context: APIContext) {
     `- [ERP & Systems Integration Services](${site.url}/services/erp/)`,
     `- [Work & Case Studies](${site.url}/projects/)`,
     `- [Sanfor RR Roulette, free Windows app](${site.url}/applications/rr-roulette/)`,
-    `- [Articles](${site.url}/articles/)`,
+    `- [Blog](${site.url}/articles/)`,
     `- [Art Gallery](${site.url}/art/)`,
     `- [Contact & Booking](${site.url}/contact/)`,
     `- [RSS Feed](${site.url}/rss.xml)`,

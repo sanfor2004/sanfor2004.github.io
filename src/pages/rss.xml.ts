@@ -9,7 +9,7 @@ export async function GET(context: APIContext) {
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
   return rss({
-    title: `${site.name} — Articles`,
+    title: `${site.name} — Blog`,
     description: 'Notes on backend, automation, design patterns and systems, by Ahmed (Sanfor).',
     site: context.site ?? site.url,
     items: articles.map((a) => ({

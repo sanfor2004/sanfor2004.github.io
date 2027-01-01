@@ -38,7 +38,7 @@ const logoMap: Record<PlatformId, any> = {
 <!-- Service Tier Grid -->
 <section aria-label="Service tiers" class="grid border-b border-line md:grid-erp-tiers">
   {erpTiers.map((tier, i) => (
-    <div class="flex flex-col gap-6 border-b border-line p-6 last:border-b-0 md:p-8 md:[&:nth-child(odd)]:border-r md:[&:nth-last-child(-n+2)]:border-b-0">
+    <div class="flex min-w-0 flex-col gap-6 border-b border-line p-6 last:border-b-0 md:p-8 md:[&:nth-child(odd)]:border-r md:[&:nth-last-child(-n+2)]:border-b-0">
       <!-- Tier number + title -->
       <div class="flex flex-col gap-3">
         <span class="text-xs uppercase tracking-label text-primary-text">Tier {pad(i + 1)}</span>
@@ -62,9 +62,9 @@ const logoMap: Record<PlatformId, any> = {
       </div>
 
       <!-- Tier platform indicators -->
-      <div class="mt-auto flex items-center gap-5 border-t border-line pt-5" aria-label={`Platforms for ${tier.title}`}>
+      <div class="mt-auto flex flex-wrap items-center gap-5 border-t border-line pt-5" aria-label={`Platforms for ${tier.title}`}>
         <span class="text-xs uppercase tracking-label text-muted">Target:</span>
-        <div class="flex items-center gap-4 text-muted">
+        <div class="flex flex-wrap items-center gap-4 text-muted">
           {tier.platforms.map((pid) => {
             const LogoComponent = logoMap[pid];
             const platformInfo = erpPlatforms.find((p) => p.id === pid);

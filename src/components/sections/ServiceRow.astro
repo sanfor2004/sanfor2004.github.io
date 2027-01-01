@@ -1,7 +1,7 @@
 ---
 import ArrowUpRight from '../ui/ArrowUpRight.astro';
-interface Props { num: string; title: string; desc: string; href?: string }
-const { num, title, desc, href = '/projects/' } = Astro.props;
+interface Props { num: string; title: string; desc: string; href: string }
+const { num, title, desc, href } = Astro.props;
 ---
 <a href={href} class="group grid grid-service items-start gap-4 border-t border-line py-6 no-underline last:border-b">
   <span class="pt-1.5 text-sm text-muted">{num}</span>

@@ -43,6 +43,7 @@ const breadcrumbItems = [
     const isLast = idx === segments.length - 1;
     const label = isLast && title
       ? title
+      : seg === 'articles' ? 'Blog' // the section is called Blog; its address stays /articles/
       : seg.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
     return {
       "@type": "ListItem",
@@ -75,7 +76,7 @@ const breadcrumbItems = [
     <!-- Pinterest domain verification -->
     <meta name="p:domain_verify" content="36fa3b800b5697c14c96fbf621830c8b" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title={`${site.name} — Articles`} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} — Blog`} href="/rss.xml" />
     <link rel="alternate" type="text/plain" title={`${site.name} — LLMs Context`} href="/llms.txt" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
@@ -151,7 +152,7 @@ const breadcrumbItems = [
   </head>
   <body>
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-ink focus:p-3 focus:text-paper">Skip to content</a>
-    <div class="mx-auto max-w-frame border-x border-line">
+    <div class="mx-auto min-h-dvh max-w-frame border-x border-line bg-paper">
       {chrome && <Navbar />}
       <main id="main">
         <slot />

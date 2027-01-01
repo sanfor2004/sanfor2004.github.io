@@ -54,8 +54,8 @@ const articleUrl = `${site.url}/articles/${article.id}/`;
     ]
   })} />
   <section class="flex flex-col gap-5 border-b border-line px-5 pt-20 pb-12 md:px-8">
-    <a href="/articles/" class="text-sm text-muted no-underline">← All articles</a>
-    <div class="flex flex-wrap gap-2"><Tag>{article.data.topic}</Tag>{article.data.tags.map((t) => <Tag>{t}</Tag>)}</div>
+    <a href="/articles/" class="text-sm text-muted no-underline">← Back to the blog</a>
+    <div class="flex flex-wrap gap-2"><Tag>{article.data.topic}</Tag>{article.data.tags.filter((t) => t !== article.data.topic).map((t) => <Tag quiet>{t}</Tag>)}</div>
     <h1 class="max-w-head-lg text-h1 tracking-tighter">{article.data.title}</h1>
     <span class="text-ui text-muted">By Ahmed (Sanfor) · {formatDate(article.data.date)} · {readingTime(article.body)} min read</span>
   </section>
@@ -134,7 +134,7 @@ const articleUrl = `${site.url}/articles/${article.id}/`;
   .prose-sf a { color: var(--color-ink); text-underline-offset: 4px; }
   .prose-sf strong { font-weight: 600; color: var(--color-ink); }
   .prose-sf pre { padding: 1.5rem; overflow-x: auto; background: var(--color-ink) !important; color: var(--color-paper); font: 400 var(--text-ui)/1.7 var(--font-mono); }
-  .prose-sf :not(pre) > code { padding: 0.1em 0.35em; background: var(--color-paper-deep); font: 0.9em var(--font-mono); }
+  .prose-sf :not(pre) > code { padding: 0.1em 0.35em; background: var(--color-paper-deep); font: 0.9em var(--font-mono); overflow-wrap: anywhere; }
   .prose-sf blockquote { margin-left: 0; padding: 0.5rem 0 0.5rem 1.5rem; border-left: 2px solid var(--color-primary); }
   .prose-sf blockquote p { font-family: var(--font-display); font-weight: 600; font-size: var(--text-3xl); line-height: 1.35; color: var(--color-ink); }
   .prose-sf img { border: 1px solid var(--color-line); }

@@ -1,0 +1,64 @@
+---
+// The big raised white card at the top of the blog: one post. Its cover fills the card with 8px of white around it
+// and fades into white under the text (from the left on wide screens, from the bottom on phones).
+// With a mouse the card leans towards the pointer; the script is at the end.
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, readingTime } from '../../data/articles';
+import ArrowUpRight from './ArrowUpRight.astro';
+import Eyebrow from './Eyebrow.astro';
+interface Props { post: CollectionEntry<'articles'>; label: string; first?: boolean }
+const { post, label, first = false } = Astro.props;
+const { image, imageWidth, imageHeight } = post.data;
+---
+<div data-tilt class="tilt">
+  <a href={`/articles/${post.id}/`} class="card card-raised relative isolate flex flex-col overflow-hidden no-underline lg:min-h-115 lg:justify-center">
+    {image && (
+      <span class="cover relative -z-10 block p-2 pb-0 lg:absolute lg:inset-y-0 lg:right-0 lg:w-7/10 lg:pb-2">
+        <img src={image} alt="" width={imageWidth} height={imageHeight} loading={first ? 'eager' : 'lazy'} decoding="async" class="aspect-video w-full rounded-sm object-cover lg:aspect-auto lg:h-full lg:object-right" />
+      </span>
+    )}
+    <span class="flex min-w-0 flex-col items-start gap-4 p-6 md:p-10 lg:w-1/2 lg:pr-0">
+      <Eyebrow tone="primary">{label}</Eyebrow>
+      <h2 class="text-h2 tracking-tight text-ink">{post.data.title}</h2>
+      <span class="text-md text-graphite">{post.data.description}</span>
+      <span class="text-sm text-graphite">{formatDate(post.data.date)} · {readingTime(post.body)} min read</span>
+      <span class="inline-flex items-center gap-1.5 text-md font-medium text-primary-text">Read more <ArrowUpRight size={16} /></span>
+    </span>
+  </a>
+</div>
+
+<style>
+  .tilt { perspective: 75rem; }
+  /* The fade between the cover and the text. */
+  .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--color-white), transparent 45%); }
+  @media (min-width: 64rem) {
+    .cover::after { background: linear-gradient(to right, var(--color-white) 20%, color-mix(in srgb, var(--color-white) 90%, transparent) 34%, transparent 66%); }
+  }
+  /* --tx and --ty go from -1 to 1: where the mouse is on the card. --mx and --my: the same place for the light, which stays under the text. */
+  .card { transition: transform 250ms ease-out; }
+  .card::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 300ms;
+    background: radial-gradient(26rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-white) 45%, transparent), transparent 70%);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tilt:hover .card { transform: rotateX(calc(var(--ty, 0) * -2.5deg)) rotateY(calc(var(--tx, 0) * 3deg)) scale(1.01); }
+  }
+  @media (hover: hover) {
+    .tilt:hover .card::after { opacity: 1; }
+  }
+</style>
+<script>
+  // The card leans towards the mouse. The wrapper is measured because it does not move itself.
+  document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const box = el.getBoundingClientRect();
+      const x = (e.clientX - box.left) / box.width;
+      const y = (e.clientY - box.top) / box.height;
+      el.style.setProperty('--tx', (x * 2 - 1).toFixed(3));
+      el.style.setProperty('--ty', (y * 2 - 1).toFixed(3));
+      el.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+      el.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+    });
+  });
+</script>

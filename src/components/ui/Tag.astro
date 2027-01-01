@@ -1,5 +1,6 @@
 ---
-interface Props { quiet?: boolean }
-const { quiet = false } = Astro.props;
+// Filled label. Default: black with paper text. `quiet`: peach, for long lists. `accent`: orange, for the one tag that should stand out.
+interface Props { quiet?: boolean; accent?: boolean }
+const { quiet = false, accent = false } = Astro.props;
 ---
-<span class:list={['inline-flex min-h-6 items-center rounded-sm border px-2 text-xs', quiet ? 'border-line text-graphite' : 'border-ink text-ink']}><slot /></span>
+<span class:list={['inline-flex min-h-6 items-center rounded-sm px-2 text-xs font-medium', accent ? 'bg-primary text-ink' : quiet ? 'bg-peach text-ink' : 'bg-ink text-paper']}><slot /></span>

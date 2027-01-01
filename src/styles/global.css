@@ -7,7 +7,8 @@
 */
 @theme {
   --color-*: initial;
-  --color-paper: #eae4d8;        /* page background */
+  --color-paper: #eae4d8;        /* page frame: behind all content */
+  --color-surround: #d5cab5;     /* left and right of the page frame on wide screens */
   --color-paper-deep: #ddd4c3;   /* recessed panels behind art */
   --color-white: #ffffff;        /* ground behind /art/ gallery images */
   --color-ink: #111111;          /* headlines, ink buttons, focus */
@@ -69,10 +70,10 @@
 }
 
 @layer base {
-  html { background: var(--color-paper); scroll-behavior: smooth; }
+  html { background: var(--color-surround); scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--color-paper);
+    background: var(--color-surround);
     color: var(--color-ink);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
@@ -99,6 +100,12 @@
 @utility grid-article-row { grid-template-columns: 10rem minmax(0, 1fr) 11.25rem 1.5rem; }
 @utility grid-erp-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
+/* Raised white card: the featured blog post only. Everything else on the site stays flat. */
+@utility card-raised { background: var(--color-white); border-radius: var(--radius-sm);
+  box-shadow: 0 30px 60px -20px rgb(74 40 10 / 0.35), 0 12px 28px -14px rgb(17 17 17 / 0.3);
+  transition: transform 200ms, box-shadow 200ms;
+}
+
 /* Story layout and small shared pieces */
 @utility story-art-col { flex: 0 0 44%; }
 @layer components {
@@ -122,3 +129,45 @@
 @utility grid-app-menu { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
 /* Phone menu: scrolls by itself when it is longer than the screen. */
 @utility menu-mobile { max-height: calc(100dvh - 3.5rem); overflow-y: auto; overscroll-behavior: contain; }
+
+/* /links/ rows: on hover or keyboard focus the row fills with the colour of its website.
+   `data-brand` = the row's icon key. Text is ink or white, whichever reads best (4.5:1 or more);
+   YouTube, Instagram and Bluesky are a little darker than the official colour so white text works. */
+@layer components {
+  .link-row { padding-inline: 0.25rem; transition: background-color 200ms, color 200ms, padding 200ms; }
+  .link-row:focus-visible { background: var(--brand); color: var(--on-brand); padding-inline: 1rem; }
+  @media (hover: hover) {
+    .link-row:hover { background: var(--brand); color: var(--on-brand); padding-inline: 1rem; }
+  }
+  [data-brand="upwork"] { --brand: #6fda44; --on-brand: var(--color-ink); }
+  [data-brand="calendar"] { --brand: #292929; --on-brand: var(--color-white); }
+  [data-brand="briefcase"] { --brand: #111111; --on-brand: var(--color-white); }
+  [data-brand="youtube"] { --brand: #e60000; --on-brand: var(--color-white); }
+  [data-brand="kick"] { --brand: #53fc19; --on-brand: var(--color-ink); }
+  [data-brand="twitch"] { --brand: #9146ff; --on-brand: var(--color-white); }
+  [data-brand="devdotto"] { --brand: #0a0a0a; --on-brand: var(--color-white); }
+  [data-brand="medium"] { --brand: #000000; --on-brand: var(--color-white); }
+  [data-brand="github"] { --brand: #181717; --on-brand: var(--color-white); }
+  [data-brand="producthunt"] { --brand: #da552f; --on-brand: var(--color-ink); }
+  [data-brand="indiehackers"] { --brand: #0e2439; --on-brand: var(--color-white); }
+  [data-brand="stackoverflow"] { --brand: #f58025; --on-brand: var(--color-ink); }
+  [data-brand="tryhackme"] { --brand: #212c42; --on-brand: var(--color-white); }
+  [data-brand="behance"] { --brand: #1769ff; --on-brand: var(--color-white); }
+  [data-brand="pinterest"] { --brand: #bd081c; --on-brand: var(--color-white); }
+  [data-brand="discord"] { --brand: #5865f2; --on-brand: var(--color-white); }
+  [data-brand="linkedin"] { --brand: #0a66c2; --on-brand: var(--color-white); }
+  [data-brand="x"] { --brand: #000000; --on-brand: var(--color-white); }
+  [data-brand="instagram"] { --brand: #de005b; --on-brand: var(--color-white); }
+  [data-brand="threads"] { --brand: #000000; --on-brand: var(--color-white); }
+  [data-brand="bluesky"] { --brand: #0a6fdc; --on-brand: var(--color-white); }
+  [data-brand="reddit"] { --brand: #ff4500; --on-brand: var(--color-ink); }
+}
+
+/* Cursor (mouse only, never on touch): a black arrow, and the orange pencil on everything you can press.
+   Outside the layers on purpose, so it also wins over the `cursor-pointer` utility. Text keeps the normal text cursor. */
+@media (hover: hover) and (pointer: fine) {
+  html { cursor: url("/assets/cursor/arrow.png") 4 3, auto; cursor: image-set(url("/assets/cursor/arrow.png") 1x, url("/assets/cursor/arrow@2x.png") 2x) 4 3, auto; }
+  p, li, pre, code, input, textarea { cursor: auto; }
+  a, a *, button, button *, summary, summary *, select, label, [role="button"], [role="option"] { cursor: url("/assets/cursor/pencil.png") 3 3, pointer; cursor: image-set(url("/assets/cursor/pencil.png") 1x, url("/assets/cursor/pencil@2x.png") 2x) 3 3, pointer; }
+  :disabled, :disabled * { cursor: not-allowed; }
+}

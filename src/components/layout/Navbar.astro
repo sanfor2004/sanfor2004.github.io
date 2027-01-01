@@ -24,6 +24,10 @@ const inMenu = (menu: MenuColumn[]) => menu.some((c) => c.items.some((it) => isA
       </a>
     ))}
   </nav>
+  <!-- /links/: profiles, streams and Discord. From lg up; on tablets it is in the footer, on phones in the menu. -->
+  <a href="/links/" aria-current={isActive('/links/') ? 'page' : undefined} class="hidden min-h-11 shrink-0 items-center whitespace-nowrap bg-peach px-6 text-ui font-medium no-underline transition-colors hover:bg-primary hover:text-ink lg:flex">
+    All my links
+  </a>
   <a href={site.bookCall} target="_blank" rel="noopener" data-cta="navbar" class="hidden min-h-11 shrink-0 items-center gap-2 whitespace-nowrap bg-ink px-4 text-ui font-medium text-paper no-underline transition-colors hover:bg-primary hover:text-ink md:flex lg:px-8">
     Book a free call <ArrowUpRight size={16} />
   </a>
@@ -49,11 +53,12 @@ const inMenu = (menu: MenuColumn[]) => menu.some((c) => c.items.some((it) => isA
         <a href={item.href} class="border-b border-line py-4 font-display text-3xl font-semibold no-underline">{item.label}</a>
       ))}
       <a href={site.bookCall} target="_blank" rel="noopener" data-cta="navbar_menu" class="mt-6 flex min-h-12 items-center justify-center bg-primary font-medium text-ink no-underline">Book a free call</a>
+      <a href="/links/" class="mt-3 flex min-h-12 items-center justify-center bg-peach font-medium text-ink no-underline">All my links</a>
     </nav>
   </details>
 
-  <!-- Page-blur backdrop shown while a top menu is open. -->
-  <div data-smenu-blur class="pointer-events-none invisible fixed inset-x-0 bottom-0 top-14 z-30 bg-paper/40 opacity-0 backdrop-blur-sm transition-opacity duration-200"></div>
+  <!-- Page-blur backdrop shown while a top menu is open. Blur only, no colour: a tint shows as a line on the darker sides, next to the bar. -->
+  <div data-smenu-blur class="pointer-events-none invisible fixed inset-x-0 bottom-0 top-14 z-30 opacity-0 backdrop-blur-sm transition-opacity duration-200"></div>
 </header>
 <style>
   .menu summary::-webkit-details-marker { display: none; }
