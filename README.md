@@ -43,7 +43,7 @@ src/
     sections/              Hero, Stats, Story, ServiceRow, CaseStudy, ErpServices, ...
     islands/               React: DecryptedWord
   pages/                   index, about, art, contact, links, 404,
-                           projects/, services/, articles/, rss.xml, llms.txt
+                           projects/, services/, blog/, rss.xml, llms.txt
 public/                    images, og share images, CNAME, robots.txt, favicons
 scripts/                   check-tokens.mjs, check-seo.mjs
 docs/                      status.md (session log), decisions
@@ -81,7 +81,7 @@ The full rules, the file map and the decisions log are in [AGENTS.md](AGENTS.md)
 
 Push to `main`. `.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages. In the repo settings, Pages → Source must be **GitHub Actions**. `public/CNAME` keeps the custom domain `sanfor2004.com`.
 
-Old URLs (`/blog`, `/learning/patterns`, `/tags`, old `/projects/<slug>`) redirect through `src/data/redirects.mjs`.
+Old URLs (`/articles`, old `/blog` tags, `/learning/patterns`, `/tags`, old `/projects/<slug>`) redirect through `src/data/redirects.mjs`.
 
 ## Working with Claude Code
 

@@ -1,4 +1,5 @@
 // Machine-readable index for generative AI engines (/llms.txt specification).
+import { storeApps } from '../data/store';
 import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
 import { site, services, stats, statsNote, clients } from '../data/site';
@@ -71,7 +72,7 @@ export async function GET(_context: APIContext) {
     '',
     ...articles.map(
       (a) =>
-        `- [${a.data.title}](${site.url}/articles/${a.id}/) (${a.data.topic}): ${a.data.description}`
+        `- [${a.data.title}](${site.url}/blog/${a.id}/) (${a.data.topic}): ${a.data.description}`
     ),
     '',
     '## Key Pages & Profiles',
@@ -81,8 +82,9 @@ export async function GET(_context: APIContext) {
     `- [Application Security Service](${site.url}/services/security/)`,
     `- [ERP & Systems Integration Services](${site.url}/services/erp/)`,
     `- [Work & Case Studies](${site.url}/projects/)`,
-    `- [Sanfor RR Roulette, free Windows app](${site.url}/applications/rr-roulette/)`,
-    `- [Blog](${site.url}/articles/)`,
+    `- [Applications, all free](${site.url}/applications/)`,
+    ...storeApps.map((app) => `- [${app.name}: ${app.line}](${site.url}/applications/${app.slug}/)`),
+    `- [Blog](${site.url}/blog/)`,
     `- [Art Gallery](${site.url}/art/)`,
     `- [Contact & Booking](${site.url}/contact/)`,
     `- [RSS Feed](${site.url}/rss.xml)`,

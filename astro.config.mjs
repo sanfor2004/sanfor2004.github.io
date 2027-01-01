@@ -28,8 +28,8 @@ const cleanRedirects = {
 
 export default defineConfig({
   site: 'https://sanfor2004.com',
-  // Old live-site URLs (/blog/..., /learning/patterns/..., /tags/..., old /projects/<slug>/) -> new pages.
+  // Old live-site URLs (old /blog/ posts and tags, /learning/patterns/..., /tags/..., old /projects/<slug>/) -> new pages.
   redirects: legacyRedirects,
-  integrations: [react(), sitemap({ filter: (page) => !page.endsWith('/kit/') }), cleanRedirects],
+  integrations: [react(), sitemap({ filter: (page) => !page.endsWith('/kit/') && !page.includes('/articles/') }), cleanRedirects],
   vite: { plugins: [tailwindcss()] },
 });

@@ -18,7 +18,7 @@ featured: false
 draft: false
 ---
 
-[Start with the design patterns overview](/articles/design-patterns-overview/) · Part 07 of 23 · Structural patterns
+[Start with the design patterns overview](/blog/design-patterns-overview/) · Part 07 of 23 · Structural patterns
 
 Separate an abstraction from its implementation so both dimensions can vary independently. This article follows the example in my [23 Design Patterns repository](https://github.com/sanfor2004/23-Design-Patterns/blob/main/structural/bridge/README.md), connecting the problem, participating classes, Python and C++20 implementations, and the trade-offs that decide whether to use it.
 
@@ -189,7 +189,7 @@ The extra indirection requires a clear boundary; borrowed channels must outlive 
 
 ## Related Patterns
 
-[Adapter](/articles/design-pattern-adapter/) · [Strategy](/articles/design-pattern-strategy/)
+[Adapter](/blog/design-pattern-adapter/) · [Strategy](/blog/design-pattern-strategy/)
 
 ## Common Confusion
 
@@ -235,6 +235,6 @@ The source example and adapted explanation are © 2026 Sanfor2004, provided unde
 
 ## Continue the series
 
-- [Overview: all 23 patterns, their categories, and how to choose](/articles/design-patterns-overview/)
-- Previous: [Adapter (Structural Pattern)](/articles/design-pattern-adapter/)
-- Next: [Composite (Structural Pattern)](/articles/design-pattern-composite/)
+- [Overview: all 23 patterns, their categories, and how to choose](/blog/design-patterns-overview/)
+- Previous: [Adapter (Structural Pattern)](/blog/design-pattern-adapter/)
+- Next: [Composite (Structural Pattern)](/blog/design-pattern-composite/)

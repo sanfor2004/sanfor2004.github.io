@@ -18,7 +18,7 @@ featured: false
 draft: false
 ---
 
-[Start with the design patterns overview](/articles/design-patterns-overview/) · Part 16 of 23 · Behavioral patterns
+[Start with the design patterns overview](/blog/design-patterns-overview/) · Part 16 of 23 · Behavioral patterns
 
 Traverse a collection without exposing how that collection stores its elements. This article follows the example in my [23 Design Patterns repository](https://github.com/sanfor2004/23-Design-Patterns/blob/main/behavioral/iterator/README.md), connecting the problem, participating classes, Python and C++20 implementations, and the trade-offs that decide whether to use it.
 
@@ -185,7 +185,7 @@ Iterators do not extend the collection [`lifetime`](https://github.com/sanfor200
 
 ## Related Patterns
 
-[Composite](/articles/design-pattern-composite/) · [Visitor](/articles/design-pattern-visitor/)
+[Composite](/blog/design-pattern-composite/) · [Visitor](/blog/design-pattern-visitor/)
 
 ## Common Confusion
 
@@ -230,6 +230,6 @@ The source example and adapted explanation are © 2026 Sanfor2004, provided unde
 
 ## Continue the series
 
-- [Overview: all 23 patterns, their categories, and how to choose](/articles/design-patterns-overview/)
-- Previous: [Interpreter (Behavioral Pattern)](/articles/design-pattern-interpreter/)
-- Next: [Mediator (Behavioral Pattern)](/articles/design-pattern-mediator/)
+- [Overview: all 23 patterns, their categories, and how to choose](/blog/design-patterns-overview/)
+- Previous: [Interpreter (Behavioral Pattern)](/blog/design-pattern-interpreter/)
+- Next: [Mediator (Behavioral Pattern)](/blog/design-pattern-mediator/)

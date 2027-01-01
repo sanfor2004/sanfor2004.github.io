@@ -121,4 +121,4 @@ If you are building with AI, my advice is to keep the loop visible. Save the ref
 
 You can explore the source, asset pipeline, validation notes, and project documentation in the [Mint Woodland Pet repository](https://github.com/sanfor2004/Mint-Woodland-Pet).
 
-For more engineering notes and project case studies, [browse all my writing](/articles/).
+For more engineering notes and project case studies, [browse all my writing](/blog/).

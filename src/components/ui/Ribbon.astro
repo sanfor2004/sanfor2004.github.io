@@ -1,9 +1,55 @@
 ---
-// Flowing paper ribbon from the brand art, behind the featured blog post. Decorative.
+// Flowing paper ribbon from the brand art, behind the big blog card. Decorative.
 // The parent must be `relative isolate overflow-hidden`.
+// The drawing below is the resting shape; the script sends a slow wave through it, like cloth in the wind. It rests
+// when the ribbon is off the screen or the tab is hidden, and never moves for people who asked for less motion.
 ---
-<svg aria-hidden="true" viewBox="0 0 1280 620" preserveAspectRatio="none" class="pointer-events-none absolute inset-0 -z-10 size-full">
+<svg data-ribbon aria-hidden="true" viewBox="0 0 1280 658" preserveAspectRatio="none" class="pointer-events-none absolute inset-0 -z-10 size-full">
   <path class="fill-peach" d="M0 395C150 330 330 470 560 380S900 60 1280 22V120C950 175 800 450 560 520S170 470 0 545Z" />
   <path class="fill-primary" d="M0 470C170 400 340 545 580 455S920 140 1280 62V215C960 275 820 540 590 600S180 545 0 620Z" />
   <path class="fill-paper" d="M0 528C180 455 350 600 590 512S940 205 1280 128V156C960 228 812 500 590 548S180 498 0 572Z" />
 </svg>
+
+<script>
+  // x and y of the 12 points of each band, in the order of the drawing above.
+  const bands = [
+    { lag: 0, points: [0, 395, 150, 330, 330, 470, 560, 380, 900, 60, 1280, 22, 1280, 120, 950, 175, 800, 450, 560, 520, 170, 470, 0, 545] },
+    { lag: 0.45, points: [0, 470, 170, 400, 340, 545, 580, 455, 920, 140, 1280, 62, 1280, 215, 960, 275, 820, 540, 590, 600, 180, 545, 0, 620] },
+    { lag: 0.6, points: [0, 528, 180, 455, 350, 600, 590, 512, 940, 205, 1280, 128, 1280, 156, 960, 228, 812, 500, 590, 548, 180, 498, 0, 572] },
+  ];
+  const draw = ['M', 'C', ' ', ' ', 'S', ' ', 'L', 'C', ' ', ' ', 'S', ' '];
+
+  const svg = document.querySelector<SVGSVGElement>('[data-ribbon]');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (svg) {
+    const paths = [...svg.querySelectorAll('path')];
+    let time = 0; // seconds of movement so far, so it goes on from where it rested
+    let last = 0;
+    let frame = 0;
+    let seen = false;
+
+    const step = (now: number) => {
+      time += Math.min((now - last) / 1000, 0.05);
+      last = now;
+      const size = Math.min(time / 2, 1); // starts from the resting shape
+      bands.forEach(({ lag, points }, b) => {
+        let d = '';
+        for (let i = 0; i < 12; i += 1) {
+          const x = points[i * 2];
+          const wave = 24 * Math.sin(x / 190 - time * 0.75 - lag) + 10 * Math.sin(x / 110 - time * 1.15 - lag * 2);
+          d += `${draw[i]}${x} ${(points[i * 2 + 1] + wave * size).toFixed(1)}`;
+        }
+        paths[b].setAttribute('d', `${d}Z`);
+      });
+      frame = requestAnimationFrame(step);
+    };
+    const check = () => {
+      const run = seen && !document.hidden && !calm.matches;
+      if (run && !frame) { last = performance.now(); frame = requestAnimationFrame(step); }
+      if (!run && frame) { cancelAnimationFrame(frame); frame = 0; }
+    };
+    new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; check(); }).observe(svg);
+    document.addEventListener('visibilitychange', check);
+    calm.addEventListener('change', check);
+  }
+</script>

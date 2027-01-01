@@ -18,7 +18,7 @@ featured: false
 draft: false
 ---
 
-[Start with the design patterns overview](/articles/design-patterns-overview/) · Part 20 of 23 · Behavioral patterns
+[Start with the design patterns overview](/blog/design-patterns-overview/) · Part 20 of 23 · Behavioral patterns
 
 Change an object’s behavior when its internal state changes by delegating to state objects. This article follows the example in my [23 Design Patterns repository](https://github.com/sanfor2004/23-Design-Patterns/blob/main/behavioral/state/README.md), connecting the problem, participating classes, Python and C++20 implementations, and the trade-offs that decide whether to use it.
 
@@ -194,7 +194,7 @@ Classes and [`lifetime`](https://github.com/sanfor2004/23-Design-Patterns/blob/m
 
 ## Related Patterns
 
-[Strategy](/articles/design-pattern-strategy/) · [Observer](/articles/design-pattern-observer/)
+[Strategy](/blog/design-pattern-strategy/) · [Observer](/blog/design-pattern-observer/)
 
 ## Common Confusion
 
@@ -239,6 +239,6 @@ The source example and adapted explanation are © 2026 Sanfor2004, provided unde
 
 ## Continue the series
 
-- [Overview: all 23 patterns, their categories, and how to choose](/articles/design-patterns-overview/)
-- Previous: [Observer (Behavioral Pattern)](/articles/design-pattern-observer/)
-- Next: [Strategy (Behavioral Pattern)](/articles/design-pattern-strategy/)
+- [Overview: all 23 patterns, their categories, and how to choose](/blog/design-patterns-overview/)
+- Previous: [Observer (Behavioral Pattern)](/blog/design-pattern-observer/)
+- Next: [Strategy (Behavioral Pattern)](/blog/design-pattern-strategy/)

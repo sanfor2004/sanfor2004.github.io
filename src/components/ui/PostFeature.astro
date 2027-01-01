@@ -11,7 +11,7 @@ const { post, label, first = false } = Astro.props;
 const { image, imageWidth, imageHeight } = post.data;
 ---
 <div data-tilt class="tilt">
-  <a href={`/articles/${post.id}/`} class="card card-raised relative isolate flex flex-col overflow-hidden no-underline lg:min-h-115 lg:justify-center">
+  <a href={`/blog/${post.id}/`} class="card card-raised relative isolate flex flex-col overflow-hidden no-underline lg:min-h-115 lg:justify-center">
     {image && (
       <span class="cover relative -z-10 block p-2 pb-0 lg:absolute lg:inset-y-0 lg:right-0 lg:w-7/10 lg:pb-2">
         <img src={image} alt="" width={imageWidth} height={imageHeight} loading={first ? 'eager' : 'lazy'} decoding="async" class="aspect-video w-full rounded-sm object-cover lg:aspect-auto lg:h-full lg:object-right" />

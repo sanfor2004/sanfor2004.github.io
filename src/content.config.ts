@@ -18,7 +18,7 @@ const articles = defineCollection({
     imageWidth: z.number().int().positive().optional(),
     imageHeight: z.number().int().positive().optional(),
     date: z.coerce.date(),
-    // The list lives in src/data/articles.ts (shared with the /articles/ filter).
+    // The list lives in src/data/articles.ts (shared with the /blog/ filter).
     topic: z.enum(topics),
     tags: z.array(z.string()).default([]),
     tldr: z.string().optional(),

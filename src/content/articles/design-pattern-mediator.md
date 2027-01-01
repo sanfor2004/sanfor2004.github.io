@@ -18,7 +18,7 @@ featured: false
 draft: false
 ---
 
-[Start with the design patterns overview](/articles/design-patterns-overview/) · Part 17 of 23 · Behavioral patterns
+[Start with the design patterns overview](/blog/design-patterns-overview/) · Part 17 of 23 · Behavioral patterns
 
 Centralize complex collaboration so peer objects do not depend directly on one another. This article follows the example in my [23 Design Patterns repository](https://github.com/sanfor2004/23-Design-Patterns/blob/main/behavioral/mediator/README.md), connecting the problem, participating classes, Python and C++20 implementations, and the trade-offs that decide whether to use it.
 
@@ -204,7 +204,7 @@ The mediator can become too large. LoginForm is noncopyable because its fields h
 
 ## Related Patterns
 
-[Observer](/articles/design-pattern-observer/) · [Facade](/articles/design-pattern-facade/)
+[Observer](/blog/design-pattern-observer/) · [Facade](/blog/design-pattern-facade/)
 
 ## Common Confusion
 
@@ -249,6 +249,6 @@ The source example and adapted explanation are © 2026 Sanfor2004, provided unde
 
 ## Continue the series
 
-- [Overview: all 23 patterns, their categories, and how to choose](/articles/design-patterns-overview/)
-- Previous: [Iterator (Behavioral Pattern)](/articles/design-pattern-iterator/)
-- Next: [Memento (Behavioral Pattern)](/articles/design-pattern-memento/)
+- [Overview: all 23 patterns, their categories, and how to choose](/blog/design-patterns-overview/)
+- Previous: [Iterator (Behavioral Pattern)](/blog/design-pattern-iterator/)
+- Next: [Memento (Behavioral Pattern)](/blog/design-pattern-memento/)

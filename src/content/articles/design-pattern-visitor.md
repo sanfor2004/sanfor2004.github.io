@@ -18,7 +18,7 @@ featured: false
 draft: false
 ---
 
-[Start with the design patterns overview](/articles/design-patterns-overview/) · Part 23 of 23 · Behavioral patterns
+[Start with the design patterns overview](/blog/design-patterns-overview/) · Part 23 of 23 · Behavioral patterns
 
 Add operations across a stable set of element types without placing every operation on those elements. This article follows the example in my [23 Design Patterns repository](https://github.com/sanfor2004/23-Design-Patterns/blob/main/behavioral/visitor/README.md), connecting the problem, participating classes, Python and C++20 implementations, and the trade-offs that decide whether to use it.
 
@@ -197,7 +197,7 @@ Adding an element type requires updating the Visitor [`interface`](https://githu
 
 ## Related Patterns
 
-[Composite](/articles/design-pattern-composite/) · [Iterator](/articles/design-pattern-iterator/)
+[Composite](/blog/design-pattern-composite/) · [Iterator](/blog/design-pattern-iterator/)
 
 ## Common Confusion
 
@@ -242,5 +242,5 @@ The source example and adapted explanation are © 2026 Sanfor2004, provided unde
 
 ## Continue the series
 
-- [Overview: all 23 patterns, their categories, and how to choose](/articles/design-patterns-overview/)
-- Previous: [Template Method (Behavioral Pattern)](/articles/design-pattern-template-method/)
+- [Overview: all 23 patterns, their categories, and how to choose](/blog/design-patterns-overview/)
+- Previous: [Template Method (Behavioral Pattern)](/blog/design-pattern-template-method/)

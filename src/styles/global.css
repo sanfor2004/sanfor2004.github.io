@@ -100,6 +100,16 @@
 @utility grid-article-row { grid-template-columns: 10rem minmax(0, 1fr) 11.25rem 1.5rem; }
 @utility grid-erp-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
+/* Lines between cards (grid with `gap-x-8 gap-y-16`: each line sits in the middle of its gap). Across the page between
+   two rows, and a vertical one between two cards, as tall as the cards, so the two never touch.
+   Every card draws the lines above it and on its left; those of the first row and column are cut off. */
+@utility post-rows { overflow: clip;
+  & > * { position: relative; }
+  & > *:focus-visible { outline-offset: -2px; } /* inside, so it is not cut off */
+  & > *::before { content: ""; position: absolute; top: -2rem; left: -100vw; width: 200vw; height: 1px; background: var(--color-line); pointer-events: none; }
+  & > *::after { content: ""; position: absolute; top: 0; bottom: 0; left: -1rem; width: 1px; background: var(--color-line); pointer-events: none; }
+}
+
 /* Raised white card: the featured blog post only. Everything else on the site stays flat. */
 @utility card-raised { background: var(--color-white); border-radius: var(--radius-sm);
   box-shadow: 0 30px 60px -20px rgb(74 40 10 / 0.35), 0 12px 28px -14px rgb(17 17 17 / 0.3);
@@ -161,6 +171,25 @@
   [data-brand="threads"] { --brand: #000000; --on-brand: var(--color-white); }
   [data-brand="bluesky"] { --brand: #0a6fdc; --on-brand: var(--color-white); }
   [data-brand="reddit"] { --brand: #ff4500; --on-brand: var(--color-ink); }
+}
+
+/* Apps (/applications/): each app's own colour, over its picture. White text on it is 7:1 or more.
+   `app-veil`: full colour on the left, under the text; the picture shows through on the right; darker at the bottom. */
+@layer components {
+  [data-app="rr-roulette"] { --app: #7a2508; }
+  [data-app="360vision"] { --app: #06424f; }
+  [data-app="mint-woodland-pet"] { --app: #1d5230; }
+  [data-app="xgs"] { --app: #3c2170; }
+  [data-app="xcve"] { --app: #123663; }
+  .app-scene { background: var(--app); }
+  .app-veil {
+    background:
+      linear-gradient(to top, color-mix(in srgb, var(--color-ink) 70%, transparent), transparent 55%),
+      linear-gradient(to right, var(--app) 18%, color-mix(in srgb, var(--app) 90%, transparent) 42%, color-mix(in srgb, var(--app) 30%, transparent) 82%);
+  }
+  @media (max-width: 48rem) {
+    .app-veil { background: linear-gradient(to top, color-mix(in srgb, var(--color-ink) 45%, var(--app)) 8%, color-mix(in srgb, var(--app) 92%, transparent) 55%, color-mix(in srgb, var(--app) 78%, transparent)); }
+  }
 }
 
 /* Cursor (mouse only, never on touch): a black arrow, and the orange pencil on everything you can press.

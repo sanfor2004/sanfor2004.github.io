@@ -18,7 +18,7 @@ featured: false
 draft: false
 ---
 
-[Start with the design patterns overview](/articles/design-patterns-overview/) · Part 10 of 23 · Structural patterns
+[Start with the design patterns overview](/blog/design-patterns-overview/) · Part 10 of 23 · Structural patterns
 
 Offer a focused entry point to a complex subsystem without removing lower-level access. This article follows the example in my [23 Design Patterns repository](https://github.com/sanfor2004/23-Design-Patterns/blob/main/structural/facade/README.md), connecting the problem, participating classes, Python and C++20 implementations, and the trade-offs that decide whether to use it.
 
@@ -192,7 +192,7 @@ The facade can grow into a god object. This example is not transactional: real p
 
 ## Related Patterns
 
-[Adapter](/articles/design-pattern-adapter/) · [Mediator](/articles/design-pattern-mediator/)
+[Adapter](/blog/design-pattern-adapter/) · [Mediator](/blog/design-pattern-mediator/)
 
 ## Common Confusion
 
@@ -237,6 +237,6 @@ The source example and adapted explanation are © 2026 Sanfor2004, provided unde
 
 ## Continue the series
 
-- [Overview: all 23 patterns, their categories, and how to choose](/articles/design-patterns-overview/)
-- Previous: [Decorator (Structural Pattern)](/articles/design-pattern-decorator/)
-- Next: [Flyweight (Structural Pattern)](/articles/design-pattern-flyweight/)
+- [Overview: all 23 patterns, their categories, and how to choose](/blog/design-patterns-overview/)
+- Previous: [Decorator (Structural Pattern)](/blog/design-pattern-decorator/)
+- Next: [Flyweight (Structural Pattern)](/blog/design-pattern-flyweight/)

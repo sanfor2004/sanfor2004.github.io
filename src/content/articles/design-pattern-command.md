@@ -18,7 +18,7 @@ featured: false
 draft: false
 ---
 
-[Start with the design patterns overview](/articles/design-patterns-overview/) · Part 14 of 23 · Behavioral patterns
+[Start with the design patterns overview](/blog/design-patterns-overview/) · Part 14 of 23 · Behavioral patterns
 
 Represent a request as an object so it can be queued, logged, retried, or undone. This article follows the example in my [23 Design Patterns repository](https://github.com/sanfor2004/23-Design-Patterns/blob/main/behavioral/command/README.md), connecting the problem, participating classes, Python and C++20 implementations, and the trade-offs that decide whether to use it.
 
@@ -214,7 +214,7 @@ Saving whole text costs memory. This single-threaded demo assumes edits go throu
 
 ## Related Patterns
 
-[Memento](/articles/design-pattern-memento/) · [Chain of Responsibility](/articles/design-pattern-chain-of-responsibility/)
+[Memento](/blog/design-pattern-memento/) · [Chain of Responsibility](/blog/design-pattern-chain-of-responsibility/)
 
 ## Common Confusion
 
@@ -259,6 +259,6 @@ The source example and adapted explanation are © 2026 Sanfor2004, provided unde
 
 ## Continue the series
 
-- [Overview: all 23 patterns, their categories, and how to choose](/articles/design-patterns-overview/)
-- Previous: [Chain of Responsibility (Behavioral Pattern)](/articles/design-pattern-chain-of-responsibility/)
-- Next: [Interpreter (Behavioral Pattern)](/articles/design-pattern-interpreter/)
+- [Overview: all 23 patterns, their categories, and how to choose](/blog/design-patterns-overview/)
+- Previous: [Chain of Responsibility (Behavioral Pattern)](/blog/design-pattern-chain-of-responsibility/)
+- Next: [Interpreter (Behavioral Pattern)](/blog/design-pattern-interpreter/)

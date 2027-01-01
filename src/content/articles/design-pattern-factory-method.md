@@ -18,7 +18,7 @@ featured: false
 draft: false
 ---
 
-[Start with the design patterns overview](/articles/design-patterns-overview/) · Part 03 of 23 · Creational patterns
+[Start with the design patterns overview](/blog/design-patterns-overview/) · Part 03 of 23 · Creational patterns
 
 Let subclasses or specialized creators decide which concrete product to instantiate. This article follows the example in my [23 Design Patterns repository](https://github.com/sanfor2004/23-Design-Patterns/blob/main/creational/factory-method/README.md), connecting the problem, participating classes, Python and C++20 implementations, and the trade-offs that decide whether to use it.
 
@@ -194,7 +194,7 @@ Each new selection may need a subclass. Calling virtual creation from a base con
 
 ## Related Patterns
 
-[Abstract Factory](/articles/design-pattern-abstract-factory/) · [Template Method](/articles/design-pattern-template-method/)
+[Abstract Factory](/blog/design-pattern-abstract-factory/) · [Template Method](/blog/design-pattern-template-method/)
 
 ## Common Confusion
 
@@ -240,6 +240,6 @@ The source example and adapted explanation are © 2026 Sanfor2004, provided unde
 
 ## Continue the series
 
-- [Overview: all 23 patterns, their categories, and how to choose](/articles/design-patterns-overview/)
-- Previous: [Builder (Creational Pattern)](/articles/design-pattern-builder/)
-- Next: [Prototype (Creational Pattern)](/articles/design-pattern-prototype/)
+- [Overview: all 23 patterns, their categories, and how to choose](/blog/design-patterns-overview/)
+- Previous: [Builder (Creational Pattern)](/blog/design-pattern-builder/)
+- Next: [Prototype (Creational Pattern)](/blog/design-pattern-prototype/)

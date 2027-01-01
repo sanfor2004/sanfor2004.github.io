@@ -61,18 +61,19 @@ export const appMenu: MenuColumn[] = [
     { label: 'Sanfor RR Roulette', tag: 'Community', desc: 'A free guide for the roulette in ROB RUN, with the real odds', href: '/applications/rr-roulette/',
       image: { src: '/images/apps/rr-roulette.webp', alt: 'Sanfor RR Roulette: the app window over the roulette table of the game, with the picks marked' },
       about: 'It watches the roulette table in ROB RUN for you. It saves every spin, shows the true chance of every bet, and plans your bet sizes with a loss limit. No bet beats the house, and the app says so.', tags: ['Free', 'Windows', '7 languages'] },
-    { label: '360Vision', desc: 'A studio for 360° property tours, with hotspots and floor plans', href: 'https://github.com/sanfor2004/360vision',
+    { label: '360Vision', desc: 'A studio for 360° property tours, with hotspots and floor plans', href: '/applications/360vision/',
       image: { src: '/images/apps/360vision.webp', alt: '360Vision: a living room in the tour editor, with the settings and the floor plan on the right' },
       about: 'Turn 360° photos into a tour people can walk through. Link the rooms with hotspots, add a floor plan, and let visitors look around. It runs on your own computer, with no account.', tags: ['Next.js', 'Three.js'] },
-    { label: 'Mint Woodland Pet', desc: 'A pixel-art pet that lives on your Windows desktop', href: 'https://github.com/sanfor2004/mint-woodland-pet',
+    { label: 'Mint Woodland Pet', desc: 'A pixel-art pet that lives on your Windows desktop', href: '/applications/mint-woodland-pet/',
       image: { src: '/images/apps/mint-woodland-pet.webp', alt: 'Mint Woodland Pet: a green pixel-art creature with a flower, in a sunny forest' },
       about: 'A small creature that sits at the edge of your desktop. Pet it, drag it around and chat with it. It has eleven moods and its own little conversations. It works without internet, and needs no account.', tags: ['Windows', 'C++'] },
-    { label: 'XGS', desc: 'Search with Google dorks, on normal and onion sites', href: 'https://github.com/sanfor2004/XGS',
+    { label: 'XGS', desc: 'Search with Google dorks, on normal and onion sites', href: '/applications/xgs/',
       image: { src: '/images/apps/xgs.webp', alt: 'XGS: the start menu of the tool in a black terminal' },
       about: 'Google dorks are search commands that find pages normal searches miss. XGS runs them from your terminal, on normal and .onion sites, with a list of ready dorks to learn from.', tags: ['Python', 'Security'] },
-    { label: 'XCVE', desc: 'Look up a known security hole by its CVE number', href: 'https://github.com/sanfor2004/XCVE',
+    { label: 'XCVE', desc: 'Look up a known security hole by its CVE number', href: '/applications/xcve/',
       image: { src: '/images/apps/xcve.webp', alt: 'XCVE: the start menu of the tool in a black terminal' },
       about: "Every known security hole has a CVE number. Type the number in your terminal, and XCVE gets the details from the official CVE list, so you don't have to search for it by hand.", tags: ['Python', 'Security'] },
+    { label: 'All applications', desc: 'The five of them on one page', href: '/applications/' },
   ]},
 ];
 
@@ -81,7 +82,7 @@ export const nav: { label: string; href?: string; menu?: MenuColumn[] }[] = [
   { label: 'About', menu: aboutMenu },
   { label: 'Services', menu: serviceMenu },
   { label: 'Applications', menu: appMenu },
-  { label: 'Blog', href: '/articles/' }, // the address stays /articles/: Google and shared links use it
+  { label: 'Blog', href: '/blog/' },
 ];
 
 export const footerLinks = [

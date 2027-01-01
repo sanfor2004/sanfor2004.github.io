@@ -26,7 +26,7 @@ This is the starting point for my 24-post series: this overview and one article 
 
 A pattern describes a recurring problem, the responsibilities that can solve it, and the consequences of arranging those responsibilities in a particular way. It is a design vocabulary, not a package you install or a requirement to create a fixed number of classes.
 
-For example, choosing a shipping calculation can be a [Strategy](/articles/design-pattern-strategy/) implemented as a callable. You do not need a deep inheritance hierarchy to express that choice. A [Composite](/articles/design-pattern-composite/), on the other hand, becomes useful when a file and a folder need the same operation even though one folder owns more entries.
+For example, choosing a shipping calculation can be a [Strategy](/blog/design-pattern-strategy/) implemented as a callable. You do not need a deep inheritance hierarchy to express that choice. A [Composite](/blog/design-pattern-composite/), on the other hand, becomes useful when a file and a folder need the same operation even though one folder owns more entries.
 
 The familiar group of 23 comes from *Design Patterns: Elements of Reusable Object-Oriented Software* by Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides, often called the Gang of Four or GoF. The [publisher's catalog](https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-software-9780201633610) identifies the book and its pattern chapters. The explanations and runnable examples in this series come from my own repository.
 
@@ -59,7 +59,7 @@ There are five creational, seven structural, and eleven behavioral patterns in t
 
 Purpose and scope are different ways of describing a pattern. **Class scope** emphasizes inheritance relationships and behavior supplied by subclasses. **Object scope** emphasizes collaborating instances, usually connected through composition or delegation.
 
-[Factory Method](/articles/design-pattern-factory-method/) and [Template Method](/articles/design-pattern-template-method/) make their extension points especially clear through inheritance. [Strategy](/articles/design-pattern-strategy/) and [Bridge](/articles/design-pattern-bridge/) illustrate composition: a context or abstraction keeps a collaborator behind a contract. Adapter has both class-based and object-based forms; the [Adapter article](/articles/design-pattern-adapter/) uses an object adapter that borrows a sensor.
+[Factory Method](/blog/design-pattern-factory-method/) and [Template Method](/blog/design-pattern-template-method/) make their extension points especially clear through inheritance. [Strategy](/blog/design-pattern-strategy/) and [Bridge](/blog/design-pattern-bridge/) illustrate composition: a context or abstraction keeps a collaborator behind a contract. Adapter has both class-based and object-based forms; the [Adapter article](/blog/design-pattern-adapter/) uses an object adapter that borrows a sensor.
 
 This distinction helps you ask where change happens. Must someone introduce a subclass, supply a different object, or do both? It does not mean object-scope patterns avoid classes. Their implementations still have types; the flexibility comes from how their objects are connected.
 
@@ -70,35 +70,35 @@ This distinction helps you ask where change happens. Must someone introduce a su
   <figcaption>Abstract Factory: choose the style once, then obtain matching furniture pieces as a related family.</figcaption>
 </figure>
 
-In the [Abstract Factory example](/articles/design-pattern-abstract-factory/), those pieces become a button and a panel from the same theme. Other creational patterns address different construction pressures.
+In the [Abstract Factory example](/blog/design-pattern-abstract-factory/), those pieces become a button and a panel from the same theme. Other creational patterns address different construction pressures.
 
 ### Abstract Factory
 
-**[Abstract Factory (Creational Pattern)](/articles/design-pattern-abstract-factory/)** — Create compatible families of objects without coupling the client to concrete classes.
+**[Abstract Factory (Creational Pattern)](/blog/design-pattern-abstract-factory/)** — Create compatible families of objects without coupling the client to concrete classes.
 
 Several related objects must vary together. The article explains the participating classes, the implementation, and when that extra structure is unnecessary.
 
 ### Builder
 
-**[Builder (Creational Pattern)](/articles/design-pattern-builder/)** — Construct a complex object step by step while allowing different final representations.
+**[Builder (Creational Pattern)](/blog/design-pattern-builder/)** — Construct a complex object step by step while allowing different final representations.
 
 Construction has meaningful ordered steps. The article explains the participating classes, the implementation, and when that extra structure is unnecessary.
 
 ### Factory Method
 
-**[Factory Method (Creational Pattern)](/articles/design-pattern-factory-method/)** — Let subclasses or specialized creators decide which concrete product to instantiate.
+**[Factory Method (Creational Pattern)](/blog/design-pattern-factory-method/)** — Let subclasses or specialized creators decide which concrete product to instantiate.
 
 A framework supplies the workflow but extensions choose products. The article explains the participating classes, the implementation, and when that extra structure is unnecessary.
 
 ### Prototype
 
-**[Prototype (Creational Pattern)](/articles/design-pattern-prototype/)** — Create new objects by copying an existing configured prototype.
+**[Prototype (Creational Pattern)](/blog/design-pattern-prototype/)** — Create new objects by copying an existing configured prototype.
 
 Initialization is expensive or discovered at runtime. The article explains the participating classes, the implementation, and when that extra structure is unnecessary.
 
 ### Singleton
 
-**[Singleton (Creational Pattern)](/articles/design-pattern-singleton/)** — Provide one controlled instance and a global access point—while understanding the coupling it creates.
+**[Singleton (Creational Pattern)](/blog/design-pattern-singleton/)** — Provide one controlled instance and a global access point—while understanding the coupling it creates.
 
 Exactly one process-wide coordinator is a real invariant. The article explains the participating classes, the implementation, and when that extra structure is unnecessary.
 
@@ -113,43 +113,43 @@ Structural patterns organize connections. A wrapper may translate an interface, 
 
 ### Adapter
 
-**[Adapter (Structural Pattern)](/articles/design-pattern-adapter/)** — Translate one interface into another interface the client already understands.
+**[Adapter (Structural Pattern)](/blog/design-pattern-adapter/)** — Translate one interface into another interface the client already understands.
 
 Integrating legacy or third-party code. Read the implementation and its trade-offs before choosing this structure.
 
 ### Bridge
 
-**[Bridge (Structural Pattern)](/articles/design-pattern-bridge/)** — Separate an abstraction from its implementation so both dimensions can vary independently.
+**[Bridge (Structural Pattern)](/blog/design-pattern-bridge/)** — Separate an abstraction from its implementation so both dimensions can vary independently.
 
 Two independent dimensions would otherwise multiply subclasses. Read the implementation and its trade-offs before choosing this structure.
 
 ### Composite
 
-**[Composite (Structural Pattern)](/articles/design-pattern-composite/)** — Treat individual objects and nested groups through the same component interface.
+**[Composite (Structural Pattern)](/blog/design-pattern-composite/)** — Treat individual objects and nested groups through the same component interface.
 
 Data naturally forms a part-whole tree. Read the implementation and its trade-offs before choosing this structure.
 
 ### Decorator
 
-**[Decorator (Structural Pattern)](/articles/design-pattern-decorator/)** — Add responsibilities by wrapping an object with components that share its interface.
+**[Decorator (Structural Pattern)](/blog/design-pattern-decorator/)** — Add responsibilities by wrapping an object with components that share its interface.
 
 Responsibilities must be combined dynamically. Read the implementation and its trade-offs before choosing this structure.
 
 ### Facade
 
-**[Facade (Structural Pattern)](/articles/design-pattern-facade/)** — Offer a focused entry point to a complex subsystem without removing lower-level access.
+**[Facade (Structural Pattern)](/blog/design-pattern-facade/)** — Offer a focused entry point to a complex subsystem without removing lower-level access.
 
 Most callers need a small set of common workflows. Read the implementation and its trade-offs before choosing this structure.
 
 ### Flyweight
 
-**[Flyweight (Structural Pattern)](/articles/design-pattern-flyweight/)** — Share repeated intrinsic state while keeping context-specific state outside the shared object.
+**[Flyweight (Structural Pattern)](/blog/design-pattern-flyweight/)** — Share repeated intrinsic state while keeping context-specific state outside the shared object.
 
 Object count is huge and repeated state dominates memory. Read the implementation and its trade-offs before choosing this structure.
 
 ### Proxy
 
-**[Proxy (Structural Pattern)](/articles/design-pattern-proxy/)** — Stand in for another object to control access, loading, location, or instrumentation.
+**[Proxy (Structural Pattern)](/blog/design-pattern-proxy/)** — Stand in for another object to control access, loading, location, or instrumentation.
 
 Lazy loading, remote access, authorization, or caching is transparent to clients. Read the implementation and its trade-offs before choosing this structure.
 
@@ -164,67 +164,67 @@ Behavioral patterns make responsibility explicit: who chooses an algorithm, hand
 
 ### Chain of Responsibility
 
-**[Chain of Responsibility (Behavioral Pattern)](/articles/design-pattern-chain-of-responsibility/)** — Pass a request through an ordered chain until a handler processes it or the chain ends.
+**[Chain of Responsibility (Behavioral Pattern)](/blog/design-pattern-chain-of-responsibility/)** — Pass a request through an ordered chain until a handler processes it or the chain ends.
 
 The receiver is selected dynamically from an ordered pipeline. Follow the article's example, then try its challenge to explore a boundary the demonstration does not cover.
 
 ### Command
 
-**[Command (Behavioral Pattern)](/articles/design-pattern-command/)** — Represent a request as an object so it can be queued, logged, retried, or undone.
+**[Command (Behavioral Pattern)](/blog/design-pattern-command/)** — Represent a request as an object so it can be queued, logged, retried, or undone.
 
 Operations need queuing, history, retry, or undo. Follow the article's example, then try its challenge to explore a boundary the demonstration does not cover.
 
 ### Interpreter
 
-**[Interpreter (Behavioral Pattern)](/articles/design-pattern-interpreter/)** — Represent a small grammar as objects that evaluate expressions in a context.
+**[Interpreter (Behavioral Pattern)](/blog/design-pattern-interpreter/)** — Represent a small grammar as objects that evaluate expressions in a context.
 
 The grammar is small, stable, and evaluated often. Follow the article's example, then try its challenge to explore a boundary the demonstration does not cover.
 
 ### Iterator
 
-**[Iterator (Behavioral Pattern)](/articles/design-pattern-iterator/)** — Traverse a collection without exposing how that collection stores its elements.
+**[Iterator (Behavioral Pattern)](/blog/design-pattern-iterator/)** — Traverse a collection without exposing how that collection stores its elements.
 
 A collection needs multiple traversal strategies. Follow the article's example, then try its challenge to explore a boundary the demonstration does not cover.
 
 ### Mediator
 
-**[Mediator (Behavioral Pattern)](/articles/design-pattern-mediator/)** — Centralize complex collaboration so peer objects do not depend directly on one another.
+**[Mediator (Behavioral Pattern)](/blog/design-pattern-mediator/)** — Centralize complex collaboration so peer objects do not depend directly on one another.
 
 Peer-to-peer dependencies have become tangled. Follow the article's example, then try its challenge to explore a boundary the demonstration does not cover.
 
 ### Memento
 
-**[Memento (Behavioral Pattern)](/articles/design-pattern-memento/)** — Capture and restore an object’s state without exposing its internal representation.
+**[Memento (Behavioral Pattern)](/blog/design-pattern-memento/)** — Capture and restore an object’s state without exposing its internal representation.
 
 State snapshots are needed for undo or rollback. Follow the article's example, then try its challenge to explore a boundary the demonstration does not cover.
 
 ### Observer
 
-**[Observer (Behavioral Pattern)](/articles/design-pattern-observer/)** — Notify a changing set of subscribers when a subject emits an event or changes state.
+**[Observer (Behavioral Pattern)](/blog/design-pattern-observer/)** — Notify a changing set of subscribers when a subject emits an event or changes state.
 
 One event has multiple independently changing reactions. Follow the article's example, then try its challenge to explore a boundary the demonstration does not cover.
 
 ### State
 
-**[State (Behavioral Pattern)](/articles/design-pattern-state/)** — Change an object’s behavior when its internal state changes by delegating to state objects.
+**[State (Behavioral Pattern)](/blog/design-pattern-state/)** — Change an object’s behavior when its internal state changes by delegating to state objects.
 
 Behavior changes substantially across explicit states. Follow the article's example, then try its challenge to explore a boundary the demonstration does not cover.
 
 ### Strategy
 
-**[Strategy (Behavioral Pattern)](/articles/design-pattern-strategy/)** — Package interchangeable algorithms behind one interface and choose among them by composition.
+**[Strategy (Behavioral Pattern)](/blog/design-pattern-strategy/)** — Package interchangeable algorithms behind one interface and choose among them by composition.
 
 Several algorithms solve the same defined task. Follow the article's example, then try its challenge to explore a boundary the demonstration does not cover.
 
 ### Template Method
 
-**[Template Method (Behavioral Pattern)](/articles/design-pattern-template-method/)** — Define an algorithm’s stable skeleton while allowing selected steps to vary in subclasses.
+**[Template Method (Behavioral Pattern)](/blog/design-pattern-template-method/)** — Define an algorithm’s stable skeleton while allowing selected steps to vary in subclasses.
 
 The workflow order is invariant but selected steps vary. Follow the article's example, then try its challenge to explore a boundary the demonstration does not cover.
 
 ### Visitor
 
-**[Visitor (Behavioral Pattern)](/articles/design-pattern-visitor/)** — Add operations across a stable set of element types without placing every operation on those elements.
+**[Visitor (Behavioral Pattern)](/blog/design-pattern-visitor/)** — Add operations across a stable set of element types without placing every operation on those elements.
 
 Element types are stable while new operations are frequent. Follow the article's example, then try its challenge to explore a boundary the demonstration does not cover.
 
@@ -234,24 +234,24 @@ The repository examples are small enough to trace. Their application contexts su
 
 | Situation | Patterns to compare | Question to settle first |
 | --- | --- | --- |
-| Configuring a request or choosing a service implementation | [Builder](/articles/design-pattern-builder/), [Factory Method](/articles/design-pattern-factory-method/), [Abstract Factory](/articles/design-pattern-abstract-factory/) | Are you assembling options, choosing one product, or coordinating a family? |
-| Connecting an existing library or simplifying a workflow | [Adapter](/articles/design-pattern-adapter/), [Facade](/articles/design-pattern-facade/) | Do you need compatibility or a smaller entry point? |
-| Adding optional features or deferring expensive work | [Decorator](/articles/design-pattern-decorator/), [Proxy](/articles/design-pattern-proxy/) | Are you adding responsibility or controlling access? |
-| Choosing a shipping rule or managing a device lifecycle | [Strategy](/articles/design-pattern-strategy/), [State](/articles/design-pattern-state/) | Is behavior selected as a policy or determined by the current state? |
-| Editing a document with history | [Command](/articles/design-pattern-command/), [Memento](/articles/design-pattern-memento/) | Must you remember an action, a snapshot, or both? |
-| Updating screens after a change | [Observer](/articles/design-pattern-observer/), [Mediator](/articles/design-pattern-mediator/) | Are you broadcasting a change or coordinating specific peers? |
-| Processing a tree | [Composite](/articles/design-pattern-composite/), [Iterator](/articles/design-pattern-iterator/), [Visitor](/articles/design-pattern-visitor/) | Are you modeling the structure, traversing it, or adding typed operations? |
+| Configuring a request or choosing a service implementation | [Builder](/blog/design-pattern-builder/), [Factory Method](/blog/design-pattern-factory-method/), [Abstract Factory](/blog/design-pattern-abstract-factory/) | Are you assembling options, choosing one product, or coordinating a family? |
+| Connecting an existing library or simplifying a workflow | [Adapter](/blog/design-pattern-adapter/), [Facade](/blog/design-pattern-facade/) | Do you need compatibility or a smaller entry point? |
+| Adding optional features or deferring expensive work | [Decorator](/blog/design-pattern-decorator/), [Proxy](/blog/design-pattern-proxy/) | Are you adding responsibility or controlling access? |
+| Choosing a shipping rule or managing a device lifecycle | [Strategy](/blog/design-pattern-strategy/), [State](/blog/design-pattern-state/) | Is behavior selected as a policy or determined by the current state? |
+| Editing a document with history | [Command](/blog/design-pattern-command/), [Memento](/blog/design-pattern-memento/) | Must you remember an action, a snapshot, or both? |
+| Updating screens after a change | [Observer](/blog/design-pattern-observer/), [Mediator](/blog/design-pattern-mediator/) | Are you broadcasting a change or coordinating specific peers? |
+| Processing a tree | [Composite](/blog/design-pattern-composite/), [Iterator](/blog/design-pattern-iterator/), [Visitor](/blog/design-pattern-visitor/) | Are you modeling the structure, traversing it, or adding typed operations? |
 
-For instance, wrapping a payment library can make its interface easier to use, but it does not make a checkout transaction atomic. The [Facade article](/articles/design-pattern-facade/) explicitly keeps that limitation visible. Likewise, a [Singleton](/articles/design-pattern-singleton/) may have safe initialization while its later mutations still need synchronization.
+For instance, wrapping a payment library can make its interface easier to use, but it does not make a checkout transaction atomic. The [Facade article](/blog/design-pattern-facade/) explicitly keeps that limitation visible. Likewise, a [Singleton](/blog/design-pattern-singleton/) may have safe initialization while its later mutations still need synchronization.
 
 ## A practical reading order
 
 If you are new to the subject, follow the repository's progression rather than trying to memorize the alphabetical catalog:
 
-1. [Strategy](/articles/design-pattern-strategy/), [Observer](/articles/design-pattern-observer/), [Factory Method](/articles/design-pattern-factory-method/), and [Adapter](/articles/design-pattern-adapter/) introduce small, visible boundaries.
-2. [Decorator](/articles/design-pattern-decorator/), [Command](/articles/design-pattern-command/), [Composite](/articles/design-pattern-composite/), and [State](/articles/design-pattern-state/) add composition, history, trees, and transitions.
-3. [Facade](/articles/design-pattern-facade/), [Builder](/articles/design-pattern-builder/), [Template Method](/articles/design-pattern-template-method/), [Bridge](/articles/design-pattern-bridge/), [Proxy](/articles/design-pattern-proxy/), [Chain of Responsibility](/articles/design-pattern-chain-of-responsibility/), and [Mediator](/articles/design-pattern-mediator/) broaden the design choices.
-4. [Abstract Factory](/articles/design-pattern-abstract-factory/), [Prototype](/articles/design-pattern-prototype/), [Memento](/articles/design-pattern-memento/), [Iterator](/articles/design-pattern-iterator/), [Flyweight](/articles/design-pattern-flyweight/), [Interpreter](/articles/design-pattern-interpreter/), [Visitor](/articles/design-pattern-visitor/), and [Singleton](/articles/design-pattern-singleton/) deserve extra attention to ownership, copying, dispatch, and global state.
+1. [Strategy](/blog/design-pattern-strategy/), [Observer](/blog/design-pattern-observer/), [Factory Method](/blog/design-pattern-factory-method/), and [Adapter](/blog/design-pattern-adapter/) introduce small, visible boundaries.
+2. [Decorator](/blog/design-pattern-decorator/), [Command](/blog/design-pattern-command/), [Composite](/blog/design-pattern-composite/), and [State](/blog/design-pattern-state/) add composition, history, trees, and transitions.
+3. [Facade](/blog/design-pattern-facade/), [Builder](/blog/design-pattern-builder/), [Template Method](/blog/design-pattern-template-method/), [Bridge](/blog/design-pattern-bridge/), [Proxy](/blog/design-pattern-proxy/), [Chain of Responsibility](/blog/design-pattern-chain-of-responsibility/), and [Mediator](/blog/design-pattern-mediator/) broaden the design choices.
+4. [Abstract Factory](/blog/design-pattern-abstract-factory/), [Prototype](/blog/design-pattern-prototype/), [Memento](/blog/design-pattern-memento/), [Iterator](/blog/design-pattern-iterator/), [Flyweight](/blog/design-pattern-flyweight/), [Interpreter](/blog/design-pattern-interpreter/), [Visitor](/blog/design-pattern-visitor/), and [Singleton](/blog/design-pattern-singleton/) deserve extra attention to ownership, copying, dispatch, and global state.
 
 For each article, read the problem before the code. Predict the output, trace who owns each object, then change the example using its mini challenge. Compare the simplest alternative with the pattern and explain which change made the extra structure worthwhile.
 

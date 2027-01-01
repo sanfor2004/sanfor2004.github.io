@@ -1,0 +1,185 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArrowUpRight from '../../components/ui/ArrowUpRight.astro';
+import Input from '../../components/ui/Input.astro';
+import PostCard from '../../components/ui/PostCard.astro';
+import PostFeature from '../../components/ui/PostFeature.astro';
+import Ribbon from '../../components/ui/Ribbon.astro';
+import { topics as allTopics } from '../../data/articles';
+
+// Drafts show while developing (npm run dev) and are hidden in the built site.
+const all = (await getCollection('articles', ({ data }) => import.meta.env.DEV || !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+// Only topics that have at least one post, so no button leads to an empty page.
+const topics = ['All', ...allTopics.filter((t) => all.some((a) => a.data.topic === t))];
+
+// The big card: the newest post of all, or of the chosen topic.
+const features = topics.map((t) => t === 'All'
+  ? { topic: t, label: 'Latest post', post: all[0] }
+  : { topic: t, label: `Latest in ${t}`, post: all.find((a) => a.data.topic === t)! });
+
+// The pattern series is long, so it has its own section, grouped by the "(… Pattern)" part of each title.
+const family = (title: string) => title.match(/\((Creational|Structural|Behavioral) Pattern\)$/)?.[1];
+const patterns = all.filter((a) => family(a.data.title)).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const groups = [
+  { name: 'Creational', desc: 'How objects get made.' },
+  { name: 'Structural', desc: 'How objects fit together.' },
+  { name: 'Behavioral', desc: 'How objects talk to each other.' },
+].map((g) => ({ ...g, posts: patterns.filter((a) => family(a.data.title) === g.name) })).filter((g) => g.posts.length);
+const posts = all.filter((a) => !patterns.includes(a));
+---
+<BaseLayout
+  title="Blog"
+  seoTitle="Backend, C++ & Design Pattern Articles with Code"
+  description="Practical articles on backend systems, security, C++, Redis and all 23 design patterns, with runnable Python and C++20 code. Written plainly by Sanfor."
+>
+  <section class="flex flex-col gap-4 px-5 pt-12 pb-10 md:px-8 md:pt-14">
+    <h1 class="font-body text-xs font-normal uppercase tracking-label text-muted">Blog</h1>
+    <p class="max-w-read text-xl text-ink">Backend, security, automation, design patterns and systems. Written plainly, with real code.</p>
+  </section>
+
+  <!-- 1. Topic buttons, and one big card over the ribbon with the latest post of that topic. -->
+  {all.length > 0 && (
+    <section aria-label="Latest post by topic" class="relative isolate overflow-hidden px-5 pb-16 md:px-8 md:pb-28">
+      <Ribbon />
+      <div role="group" aria-labelledby="latest-label" class="flex flex-wrap items-center gap-2">
+        <span id="latest-label" class="mr-2 w-full text-md font-semibold sm:w-auto">Latest post in</span>
+        {topics.map((t, i) => <button type="button" data-feature-topic={t} aria-pressed={i === 0 ? 'true' : 'false'} class="pick min-h-10 cursor-pointer rounded-full border border-line bg-paper px-4 text-ui font-medium">{t}</button>)}
+      </div>
+      <div aria-live="polite" class="mt-10 md:mt-14">
+        {features.map((f, i) => <div data-feature={f.topic} hidden={i > 0}><PostFeature post={f.post} label={f.label} first={i === 0} /></div>)}
+      </div>
+    </section>
+  )}
+
+  <!-- 2. Every post: one topic button with a drop-down on the left, search on the right. -->
+  <div class="px-5 pt-2 md:px-8">
+    <h2 class="text-h2 tracking-tight">All posts</h2>
+    <div class="mt-8 flex flex-col gap-6 border-b border-line pb-6 sm:flex-row sm:items-center sm:justify-between">
+      <div data-filter class="relative">
+        <button type="button" data-filter-button aria-expanded="false" aria-controls="blog-topics" class="inline-flex min-h-12 w-full cursor-pointer items-center justify-between gap-6 rounded-sm bg-ink px-5 text-base font-medium text-paper hover:bg-graphite sm:w-72">
+          <span><span class="sr-only">Filter the posts: </span><span data-filter-label>All topics</span></span>
+          <svg class="filter-arrow shrink-0" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <div id="blog-topics" data-filter-panel role="group" aria-label="Filter the posts" hidden class="absolute z-40 mt-2 w-full rounded-sm border border-line bg-white p-2 shadow-sm sm:w-72">
+          {topics.map((t, i) => (
+            <button type="button" data-topic={t} aria-pressed={i === 0 ? 'true' : 'false'} class="filter flex min-h-11 w-full cursor-pointer items-center justify-between gap-4 rounded-sm px-3 text-left text-base text-graphite hover:bg-paper">
+              <span>{t === 'All' ? 'All topics' : t}</span>
+              <span class="text-sm"><span class="sr-only">, </span>{t === 'All' ? all.length : all.filter((a) => a.data.topic === t).length}<span class="sr-only"> posts</span></span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="flex items-center gap-5">
+        <label for="blog-search" class="sr-only">Search the blog</label>
+        <Input id="blog-search" type="search" placeholder="Search posts…" class="w-full sm:w-56 lg:w-72" />
+        <a href="/rss.xml" class="inline-flex shrink-0 items-center gap-1.5 text-xs uppercase tracking-label text-muted no-underline hover:text-ink">
+          RSS <ArrowUpRight size={16} />
+        </a>
+      </div>
+    </div>
+    <p data-count role="status" class="mt-6 text-sm text-muted" hidden></p>
+  </div>
+
+  <section data-section aria-label="Posts" class="border-b border-line px-5 pt-10 pb-14 md:px-8 md:pb-20">
+    <div class="post-rows grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map((a) => <PostCard post={a} />)}
+    </div>
+  </section>
+
+  {groups.length > 0 && (
+    <section data-section class="border-b border-line px-5 py-14 md:px-8 md:py-20">
+      <h2 class="text-h2 tracking-tight">Design patterns, one by one</h2>
+      <p class="mt-4 max-w-copy text-lg font-light text-graphite">{patterns.length} patterns in three families. Each one starts from a picture of everyday life, then shows the code in Python and C++20.</p>
+      {groups.map((g) => (
+        <div data-section class="mt-14">
+          <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-line pb-4">
+            <h3 class="font-display text-3xl font-semibold tracking-tight">{g.name}</h3>
+            <span class="text-base font-light text-graphite">{g.desc}</span>
+          </div>
+          <div class="post-rows mt-8 grid grid-cols-2 gap-x-8 gap-y-16 md:grid-cols-3 lg:grid-cols-4">
+            {g.posts.map((a) => <PostCard post={a} title={a.data.title.replace(/ \(.*\)$/, '')} small />)}
+          </div>
+        </div>
+      ))}
+    </section>
+  )}
+
+  <p data-empty hidden class="border-b border-line px-5 py-20 text-lg font-light text-graphite md:px-8">Nothing found. Try another word, or choose All.</p>
+</BaseLayout>
+
+<style>
+  .pick[aria-pressed='true'] { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+  .filter[aria-pressed='true'] { background: var(--color-primary); color: var(--color-ink); font-weight: 600; }
+  .filter-arrow { transition: transform 200ms; }
+  [aria-expanded='true'] .filter-arrow { transform: rotate(180deg); }
+</style>
+<script>
+  const press = (buttons: NodeListOf<HTMLElement>, on: HTMLElement) => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === on)));
+
+  // The big card: show the latest post of the chosen topic.
+  const picks = document.querySelectorAll<HTMLElement>('[data-feature-topic]');
+  const features = document.querySelectorAll<HTMLElement>('[data-feature]');
+  picks.forEach((btn) => btn.addEventListener('click', () => {
+    press(picks, btn);
+    features.forEach((f) => { f.hidden = f.dataset.feature !== btn.dataset.featureTopic; });
+  }));
+
+  // All posts: topic filter and search work together.
+  const buttons = document.querySelectorAll<HTMLElement>('[data-topic]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-post]');
+  const sections = document.querySelectorAll<HTMLElement>('[data-section]');
+  const input = document.querySelector<HTMLInputElement>('#blog-search');
+  const count = document.querySelector<HTMLElement>('[data-count]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  const filter = document.querySelector<HTMLElement>('[data-filter]');
+  const filterButton = document.querySelector<HTMLElement>('[data-filter-button]');
+  const filterLabel = document.querySelector<HTMLElement>('[data-filter-label]');
+  const filterPanel = document.querySelector<HTMLElement>('[data-filter-panel]');
+  let topic = 'All';
+
+  const openFilter = (open: boolean) => {
+    if (filterPanel) filterPanel.hidden = !open;
+    filterButton?.setAttribute('aria-expanded', String(open));
+  };
+
+  const update = () => {
+    const words = (input?.value ?? '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    cards.forEach((c) => {
+      const ok = (topic === 'All' || c.dataset.postTopic === topic) && words.every((w) => c.dataset.search?.includes(w));
+      c.hidden = !ok;
+      if (ok) shown += 1;
+    });
+    // A section or group with no matching post disappears with its heading.
+    sections.forEach((s) => { s.hidden = !s.querySelector('[data-post]:not([hidden])'); });
+    if (empty) empty.hidden = shown > 0;
+    if (count) {
+      count.hidden = topic === 'All' && !words.length;
+      count.textContent = `${shown} ${shown === 1 ? 'post' : 'posts'}`;
+    }
+  };
+  buttons.forEach((btn) => btn.addEventListener('click', () => {
+    topic = btn.dataset.topic ?? 'All';
+    press(buttons, btn);
+    if (filterLabel) filterLabel.textContent = topic === 'All' ? 'All topics' : topic;
+    update();
+    openFilter(false);
+    filterButton?.focus();
+  }));
+
+  // The drop-down closes with Escape, a click outside, or when the focus leaves it.
+  filterButton?.addEventListener('click', () => openFilter(!!filterPanel?.hidden));
+  filter?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !filterPanel?.hidden) { openFilter(false); filterButton?.focus(); }
+  });
+  filter?.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && !filter.contains(e.relatedTarget as Node)) openFilter(false);
+  });
+  document.addEventListener('click', (e) => { if (!filter?.contains(e.target as Node)) openFilter(false); });
+  input?.addEventListener('input', update);
+  // The browser can refill the box when someone comes back to the page.
+  if (input?.value) update();
+</script>

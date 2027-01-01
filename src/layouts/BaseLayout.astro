@@ -43,7 +43,6 @@ const breadcrumbItems = [
     const isLast = idx === segments.length - 1;
     const label = isLast && title
       ? title
-      : seg === 'articles' ? 'Blog' // the section is called Blog; its address stays /articles/
       : seg.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
     return {
       "@type": "ListItem",

@@ -1,6 +1,6 @@
 /**
  * Every allowed article topic, in display order. Single source for the content schema
- * (src/content.config.ts) and the /articles/ topic filter. Add a topic here, nowhere else.
+ * (src/content.config.ts) and the /blog/ topic filter. Add a topic here, nowhere else.
  */
 export const topics = ['Backend', 'Automation', 'Design Patterns', 'Systems', 'C++', 'AI Engineering', 'Learning', 'Project Engineering'] as const;
 

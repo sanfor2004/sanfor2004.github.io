@@ -1,0 +1,26 @@
+---
+// App as a banner on /applications/: its own picture behind, its own colour over it, like a film on a streaming site.
+// `big` is the first app. The colour comes from `[data-app]` in global.css.
+import { backOf, iconOf, type StoreApp } from '../../data/store';
+import { repoFacts } from '../../data/github';
+import Star from './Star.astro';
+import Tag from './Tag.astro';
+interface Props { app: StoreApp; big?: boolean; class?: string }
+const { app, big = false, class: extra = '' } = Astro.props;
+const { stars } = await repoFacts(app.repo);
+---
+<a href={`/applications/${app.slug}/`} data-app={app.slug} class:list={['app-scene group relative isolate flex flex-col justify-end overflow-hidden rounded-sm text-white no-underline hover:text-white', big ? 'min-h-105 p-6 md:p-10' : 'min-h-64 p-6', extra]}>
+  <img src={backOf(app.slug)} alt="" width="1600" height="800" loading={big ? 'eager' : 'lazy'} decoding="async" class="absolute inset-0 -z-20 size-full object-cover object-right transition-transform duration-500 group-hover:scale-105" />
+  <span class="app-veil absolute inset-0 -z-10" aria-hidden="true"></span>
+  <img src={iconOf(app.slug)} alt="" width="256" height="256" loading={big ? 'eager' : 'lazy'} decoding="async" class:list={['rounded-sm shadow-lg', big ? 'size-20' : 'size-14']} />
+  <span class="mt-4 flex flex-wrap items-center gap-3">
+    <h2 class:list={['tracking-tight', big ? 'text-h2' : 'text-3xl']}>{app.name}</h2>
+    {app.tag && <Tag accent>{app.tag}</Tag>}
+  </span>
+  <span class:list={['mt-1.5 max-w-copy', big ? 'text-lg' : 'text-base']}>{app.line}</span>
+  <span class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-ui">
+    <span class="inline-flex min-h-10 items-center rounded-sm bg-white px-5 font-medium text-ink transition-colors group-hover:bg-primary">{app.slug === 'rr-roulette' ? 'Get it free' : 'See the app'}</span>
+    <span>{app.category}</span>
+    {stars > 0 && <span class="inline-flex items-center gap-1.5"><Star /> {stars}<span class="sr-only"> stars on GitHub</span></span>}
+  </span>
+</a>

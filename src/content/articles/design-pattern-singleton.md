@@ -18,7 +18,7 @@ featured: false
 draft: false
 ---
 
-[Start with the design patterns overview](/articles/design-patterns-overview/) · Part 05 of 23 · Creational patterns
+[Start with the design patterns overview](/blog/design-patterns-overview/) · Part 05 of 23 · Creational patterns
 
 Provide one controlled instance and a global access point—while understanding the coupling it creates. This article follows the example in my [23 Design Patterns repository](https://github.com/sanfor2004/23-Design-Patterns/blob/main/creational/singleton/README.md), connecting the problem, participating classes, Python and C++20 implementations, and the trade-offs that decide whether to use it.
 
@@ -171,7 +171,7 @@ Global access hides dependencies and contaminates tests. Local-static initializa
 
 ## Related Patterns
 
-[Abstract Factory](/articles/design-pattern-abstract-factory/) · [Facade](/articles/design-pattern-facade/)
+[Abstract Factory](/blog/design-pattern-abstract-factory/) · [Facade](/blog/design-pattern-facade/)
 
 ## Common Confusion
 
@@ -216,6 +216,6 @@ The source example and adapted explanation are © 2026 Sanfor2004, provided unde
 
 ## Continue the series
 
-- [Overview: all 23 patterns, their categories, and how to choose](/articles/design-patterns-overview/)
-- Previous: [Prototype (Creational Pattern)](/articles/design-pattern-prototype/)
-- Next: [Adapter (Structural Pattern)](/articles/design-pattern-adapter/)
+- [Overview: all 23 patterns, their categories, and how to choose](/blog/design-patterns-overview/)
+- Previous: [Prototype (Creational Pattern)](/blog/design-pattern-prototype/)
+- Next: [Adapter (Structural Pattern)](/blog/design-pattern-adapter/)

@@ -207,4 +207,4 @@ No. Back up the tour documents and uploaded assets together. Complete media-pack
 
 [Explore 360Vision on GitHub](https://github.com/sanfor2004/360vision) for setup and implementation. More of my work is on the [projects page](/projects/).
 
-For related engineering notes, read [Designing a Reliable Background Job Pipeline](/articles/designing-a-reliable-background-job-pipeline/) and [How I Used AI, References, and Review Loops to Build Mint Woodland Pet](/articles/ai-reference-review-loops-mint-woodland-pet/). You can also [browse all writing](/articles/), [subscribe through RSS](/rss.xml), or [contact me](/contact/) about a project.
+For related engineering notes, read [Designing a Reliable Background Job Pipeline](/blog/designing-a-reliable-background-job-pipeline/) and [How I Used AI, References, and Review Loops to Build Mint Woodland Pet](/blog/ai-reference-review-loops-mint-woodland-pet/). You can also [browse all writing](/blog/), [subscribe through RSS](/rss.xml), or [contact me](/contact/) about a project.

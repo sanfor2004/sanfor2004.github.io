@@ -18,7 +18,7 @@ featured: false
 draft: false
 ---
 
-[Start with the design patterns overview](/articles/design-patterns-overview/) · Part 04 of 23 · Creational patterns
+[Start with the design patterns overview](/blog/design-patterns-overview/) · Part 04 of 23 · Creational patterns
 
 Create new objects by copying an existing configured prototype. This article follows the example in my [23 Design Patterns repository](https://github.com/sanfor2004/23-Design-Patterns/blob/main/creational/prototype/README.md), connecting the problem, participating classes, Python and C++20 implementations, and the trade-offs that decide whether to use it.
 
@@ -176,7 +176,7 @@ Pointers require a deliberate deep-versus-shared-copy policy. Copying live socke
 
 ## Related Patterns
 
-[Abstract Factory](/articles/design-pattern-abstract-factory/) · [Memento](/articles/design-pattern-memento/)
+[Abstract Factory](/blog/design-pattern-abstract-factory/) · [Memento](/blog/design-pattern-memento/)
 
 ## Common Confusion
 
@@ -221,6 +221,6 @@ The source example and adapted explanation are © 2026 Sanfor2004, provided unde
 
 ## Continue the series
 
-- [Overview: all 23 patterns, their categories, and how to choose](/articles/design-patterns-overview/)
-- Previous: [Factory Method (Creational Pattern)](/articles/design-pattern-factory-method/)
-- Next: [Singleton (Creational Pattern)](/articles/design-pattern-singleton/)
+- [Overview: all 23 patterns, their categories, and how to choose](/blog/design-patterns-overview/)
+- Previous: [Factory Method (Creational Pattern)](/blog/design-pattern-factory-method/)
+- Next: [Singleton (Creational Pattern)](/blog/design-pattern-singleton/)

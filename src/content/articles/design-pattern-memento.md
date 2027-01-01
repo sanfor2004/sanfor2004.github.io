@@ -18,7 +18,7 @@ featured: false
 draft: false
 ---
 
-[Start with the design patterns overview](/articles/design-patterns-overview/) · Part 18 of 23 · Behavioral patterns
+[Start with the design patterns overview](/blog/design-patterns-overview/) · Part 18 of 23 · Behavioral patterns
 
 Capture and restore an object’s state without exposing its internal representation. This article follows the example in my [23 Design Patterns repository](https://github.com/sanfor2004/23-Design-Patterns/blob/main/behavioral/memento/README.md), connecting the problem, participating classes, Python and C++20 implementations, and the trade-offs that decide whether to use it.
 
@@ -184,7 +184,7 @@ Full snapshots cost memory and copying time. External effects such as files or n
 
 ## Related Patterns
 
-[Command](/articles/design-pattern-command/) · [Prototype](/articles/design-pattern-prototype/)
+[Command](/blog/design-pattern-command/) · [Prototype](/blog/design-pattern-prototype/)
 
 ## Common Confusion
 
@@ -229,6 +229,6 @@ The source example and adapted explanation are © 2026 Sanfor2004, provided unde
 
 ## Continue the series
 
-- [Overview: all 23 patterns, their categories, and how to choose](/articles/design-patterns-overview/)
-- Previous: [Mediator (Behavioral Pattern)](/articles/design-pattern-mediator/)
-- Next: [Observer (Behavioral Pattern)](/articles/design-pattern-observer/)
+- [Overview: all 23 patterns, their categories, and how to choose](/blog/design-patterns-overview/)
+- Previous: [Mediator (Behavioral Pattern)](/blog/design-pattern-mediator/)
+- Next: [Observer (Behavioral Pattern)](/blog/design-pattern-observer/)

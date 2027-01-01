@@ -18,7 +18,7 @@ featured: false
 draft: false
 ---
 
-[Start with the design patterns overview](/articles/design-patterns-overview/) · Part 21 of 23 · Behavioral patterns
+[Start with the design patterns overview](/blog/design-patterns-overview/) · Part 21 of 23 · Behavioral patterns
 
 Package interchangeable algorithms behind one interface and choose among them by composition. This article follows the example in my [23 Design Patterns repository](https://github.com/sanfor2004/23-Design-Patterns/blob/main/behavioral/strategy/README.md), connecting the problem, participating classes, Python and C++20 implementations, and the trade-offs that decide whether to use it.
 
@@ -189,7 +189,7 @@ Each policy can be tested independently while total calculation stays shared.
 
 ## Related Patterns
 
-[State](/articles/design-pattern-state/) · [Template Method](/articles/design-pattern-template-method/)
+[State](/blog/design-pattern-state/) · [Template Method](/blog/design-pattern-template-method/)
 
 ## Common Confusion
 
@@ -236,6 +236,6 @@ The source example and adapted explanation are © 2026 Sanfor2004, provided unde
 
 ## Continue the series
 
-- [Overview: all 23 patterns, their categories, and how to choose](/articles/design-patterns-overview/)
-- Previous: [State (Behavioral Pattern)](/articles/design-pattern-state/)
-- Next: [Template Method (Behavioral Pattern)](/articles/design-pattern-template-method/)
+- [Overview: all 23 patterns, their categories, and how to choose](/blog/design-patterns-overview/)
+- Previous: [State (Behavioral Pattern)](/blog/design-pattern-state/)
+- Next: [Template Method (Behavioral Pattern)](/blog/design-pattern-template-method/)

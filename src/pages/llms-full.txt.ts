@@ -92,7 +92,7 @@ export async function GET(_context: APIContext) {
     ...articles.flatMap((a) => [
       '---',
       `### ${a.data.title}`,
-      `- **URL**: ${site.url}/articles/${a.id}/`,
+      `- **URL**: ${site.url}/blog/${a.id}/`,
       `- **Published**: ${a.data.date.toISOString().slice(0, 10)}`,
       `- **Topic**: ${a.data.topic}`,
       `- **Tags**: ${a.data.tags.join(', ')}`,

@@ -18,7 +18,7 @@ featured: false
 draft: false
 ---
 
-[Start with the design patterns overview](/articles/design-patterns-overview/) · Part 13 of 23 · Behavioral patterns
+[Start with the design patterns overview](/blog/design-patterns-overview/) · Part 13 of 23 · Behavioral patterns
 
 Pass a request through an ordered chain until a handler processes it or the chain ends. This article follows the example in my [23 Design Patterns repository](https://github.com/sanfor2004/23-Design-Patterns/blob/main/behavioral/chain-of-responsibility/README.md), connecting the problem, participating classes, Python and C++20 implementations, and the trade-offs that decide whether to use it.
 
@@ -200,7 +200,7 @@ Order affects behavior. A chain needs an explicit end policy; this example accep
 
 ## Related Patterns
 
-[Decorator](/articles/design-pattern-decorator/) · [Command](/articles/design-pattern-command/)
+[Decorator](/blog/design-pattern-decorator/) · [Command](/blog/design-pattern-command/)
 
 ## Common Confusion
 
@@ -245,6 +245,6 @@ The source example and adapted explanation are © 2026 Sanfor2004, provided unde
 
 ## Continue the series
 
-- [Overview: all 23 patterns, their categories, and how to choose](/articles/design-patterns-overview/)
-- Previous: [Proxy (Structural Pattern)](/articles/design-pattern-proxy/)
-- Next: [Command (Behavioral Pattern)](/articles/design-pattern-command/)
+- [Overview: all 23 patterns, their categories, and how to choose](/blog/design-patterns-overview/)
+- Previous: [Proxy (Structural Pattern)](/blog/design-pattern-proxy/)
+- Next: [Command (Behavioral Pattern)](/blog/design-pattern-command/)

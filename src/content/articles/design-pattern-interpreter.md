@@ -18,7 +18,7 @@ featured: false
 draft: false
 ---
 
-[Start with the design patterns overview](/articles/design-patterns-overview/) · Part 15 of 23 · Behavioral patterns
+[Start with the design patterns overview](/blog/design-patterns-overview/) · Part 15 of 23 · Behavioral patterns
 
 Represent a small grammar as objects that evaluate expressions in a context. This article follows the example in my [23 Design Patterns repository](https://github.com/sanfor2004/23-Design-Patterns/blob/main/behavioral/interpreter/README.md), connecting the problem, participating classes, Python and C++20 implementations, and the trade-offs that decide whether to use it.
 
@@ -180,7 +180,7 @@ Each grammar form adds code. Deep trees risk stack exhaustion, and a parser is d
 
 ## Related Patterns
 
-[Composite](/articles/design-pattern-composite/) · [Visitor](/articles/design-pattern-visitor/)
+[Composite](/blog/design-pattern-composite/) · [Visitor](/blog/design-pattern-visitor/)
 
 ## Common Confusion
 
@@ -226,6 +226,6 @@ The source example and adapted explanation are © 2026 Sanfor2004, provided unde
 
 ## Continue the series
 
-- [Overview: all 23 patterns, their categories, and how to choose](/articles/design-patterns-overview/)
-- Previous: [Command (Behavioral Pattern)](/articles/design-pattern-command/)
-- Next: [Iterator (Behavioral Pattern)](/articles/design-pattern-iterator/)
+- [Overview: all 23 patterns, their categories, and how to choose](/blog/design-patterns-overview/)
+- Previous: [Command (Behavioral Pattern)](/blog/design-pattern-command/)
+- Next: [Iterator (Behavioral Pattern)](/blog/design-pattern-iterator/)

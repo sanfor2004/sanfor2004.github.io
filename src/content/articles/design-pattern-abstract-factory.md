@@ -18,7 +18,7 @@ featured: false
 draft: false
 ---
 
-[Start with the design patterns overview](/articles/design-patterns-overview/) · Part 01 of 23 · Creational patterns
+[Start with the design patterns overview](/blog/design-patterns-overview/) · Part 01 of 23 · Creational patterns
 
 Create compatible families of objects without coupling the client to concrete classes. This article follows the example in my [23 Design Patterns repository](https://github.com/sanfor2004/23-Design-Patterns/blob/main/creational/abstract-factory/README.md), connecting the problem, participating classes, Python and C++20 implementations, and the trade-offs that decide whether to use it.
 
@@ -209,7 +209,7 @@ Adding a new product type, such as Slider, requires changing every factory. The 
 
 ## Related Patterns
 
-[Factory Method](/articles/design-pattern-factory-method/) · [Builder](/articles/design-pattern-builder/)
+[Factory Method](/blog/design-pattern-factory-method/) · [Builder](/blog/design-pattern-builder/)
 
 ## Common Confusion
 
@@ -254,5 +254,5 @@ The source example and adapted explanation are © 2026 Sanfor2004, provided unde
 
 ## Continue the series
 
-- [Overview: all 23 patterns, their categories, and how to choose](/articles/design-patterns-overview/)
-- Next: [Builder (Creational Pattern)](/articles/design-pattern-builder/)
+- [Overview: all 23 patterns, their categories, and how to choose](/blog/design-patterns-overview/)
+- Next: [Builder (Creational Pattern)](/blog/design-pattern-builder/)

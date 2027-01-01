@@ -18,7 +18,7 @@ featured: false
 draft: false
 ---
 
-[Start with the design patterns overview](/articles/design-patterns-overview/) · Part 19 of 23 · Behavioral patterns
+[Start with the design patterns overview](/blog/design-patterns-overview/) · Part 19 of 23 · Behavioral patterns
 
 Notify a changing set of subscribers when a subject emits an event or changes state. This article follows the example in my [23 Design Patterns repository](https://github.com/sanfor2004/23-Design-Patterns/blob/main/behavioral/observer/README.md), connecting the problem, participating classes, Python and C++20 implementations, and the trade-offs that decide whether to use it.
 
@@ -202,7 +202,7 @@ Callback order and exceptions need a policy. This synchronous example propagates
 
 ## Related Patterns
 
-[Mediator](/articles/design-pattern-mediator/) · [State](/articles/design-pattern-state/)
+[Mediator](/blog/design-pattern-mediator/) · [State](/blog/design-pattern-state/)
 
 ## Common Confusion
 
@@ -247,6 +247,6 @@ The source example and adapted explanation are © 2026 Sanfor2004, provided unde
 
 ## Continue the series
 
-- [Overview: all 23 patterns, their categories, and how to choose](/articles/design-patterns-overview/)
-- Previous: [Memento (Behavioral Pattern)](/articles/design-pattern-memento/)
-- Next: [State (Behavioral Pattern)](/articles/design-pattern-state/)
+- [Overview: all 23 patterns, their categories, and how to choose](/blog/design-patterns-overview/)
+- Previous: [Memento (Behavioral Pattern)](/blog/design-pattern-memento/)
+- Next: [State (Behavioral Pattern)](/blog/design-pattern-state/)

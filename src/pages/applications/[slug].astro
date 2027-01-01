@@ -1,0 +1,8 @@
+---
+// Every app of data/store.ts except RR Roulette, which has its own file next to this one (share picture, release date).
+import AppPage from '../../components/sections/AppPage.astro';
+import { storeApps, type StoreApp } from '../../data/store';
+export const getStaticPaths = () => storeApps.filter((a) => a.slug !== 'rr-roulette').map((app) => ({ params: { slug: app.slug }, props: { app } }));
+interface Props { app: StoreApp }
+---
+<AppPage app={Astro.props.app} />
