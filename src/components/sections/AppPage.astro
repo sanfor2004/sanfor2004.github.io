@@ -1,7 +1,7 @@
 ---
 // The page of one app, for every page under /applications/ (owner's idea, in the spirit of the Microsoft Store):
 // the app's picture under its own colour, name and buttons on it; then the preview, who made it, what it does with the facts,
-// the other apps as tall cards, and the questions if the app has some. Stars and people come from GitHub (data/github.ts).
+// the questions if the app has some, and the other apps as tall cards. Stars and people come from GitHub (data/github.ts).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../ui/Button.astro';
 import Tag from '../ui/Tag.astro';
@@ -65,7 +65,7 @@ const others = storeApps.filter((a) => a !== app);
       <img src={backOf(app.slug)} alt="" width="1600" height="800" fetchpriority="high" class="size-full object-cover object-right" />
       <div class="app-veil absolute inset-0"></div>
     </div>
-    <div class="flex items-center gap-5 md:gap-7">
+    <div class="flex flex-col items-start gap-5 sm:flex-row sm:items-center md:gap-7">
       <img src={iconOf(app.slug)} alt={`${app.name} icon`} width="256" height="256" class="size-20 shrink-0 rounded-sm shadow-lg md:size-28" />
       <div class="min-w-0">
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -144,10 +144,10 @@ const others = storeApps.filter((a) => a !== app);
     <section aria-labelledby="about-app" class="rounded-sm border border-line bg-paper-deep p-5 md:p-7">
       <!-- No visible title (owner's wish): the description starts the bar. -->
       <h2 id="about-app" class="sr-only">What {app.name} does</h2>
-      <p class="text-lg leading-relaxed text-ink lg:w-5/6 lg:text-xl lg:leading-relaxed">{app.story}</p>
+      <p class="text-base leading-relaxed text-ink">{app.story}</p>
       <!-- The tags wear the app's own colour, like its card. -->
-      <ul aria-label="Features" class="mt-6 flex flex-wrap gap-2">
-        {app.features.map((f) => <li data-app={app.slug} class="app-scene inline-flex min-h-9 items-center rounded-sm px-3.5 text-ui font-medium text-white">{f}</li>)}
+      <ul aria-label="Features" class="mt-5 flex flex-wrap gap-1.5">
+        {app.features.map((f) => <li data-app={app.slug} class="app-scene inline-flex min-h-7 items-center rounded-sm px-2.5 text-xs font-medium text-white">{f}</li>)}
       </ul>
       <dl class="mt-7 grid border-t border-muted/30 pt-6 grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-3 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none lg:gap-x-0">
         {facts.map((f, i) => (
@@ -166,6 +166,20 @@ const others = storeApps.filter((a) => a !== app);
   </div>
 
   <div class="flex flex-col gap-16 px-5 pt-16 pb-16 md:px-8 lg:gap-20 lg:pt-20 lg:pb-24">
+    {app.faqs && (
+      <section class="grid gap-x-12 gap-y-8 lg:grid-cols-3">
+        <h2 class="text-h2 tracking-tight">Read this before you play</h2>
+        <div class="lg:col-span-2">
+          {app.faqs.map((f) => (
+            <div class="border-t border-line py-5">
+              <h3 class="font-display text-xl font-semibold">{f.q}</h3>
+              <p class="mt-1.5 text-base font-light text-graphite">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
     <section>
       <h2 class="text-h2 tracking-tight">More apps</h2>
       <ul class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
@@ -190,20 +204,6 @@ const others = storeApps.filter((a) => a !== app);
         </li>
       </ul>
     </section>
-
-    {app.faqs && (
-      <section class="grid gap-x-12 gap-y-8 lg:grid-cols-3">
-        <h2 class="text-h2 tracking-tight">Read this before you play</h2>
-        <div class="lg:col-span-2">
-          {app.faqs.map((f) => (
-            <div class="border-t border-line py-5">
-              <h3 class="font-display text-xl font-semibold">{f.q}</h3>
-              <p class="mt-1.5 text-base font-light text-graphite">{f.a}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-    )}
   </div>
 
   <!-- A screenshot in full size. -->
