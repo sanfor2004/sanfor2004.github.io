@@ -57,10 +57,12 @@ const inMenu = (menu: MenuColumn[]) => menu.some((c) => c.items.some((it) => isA
     </nav>
   </details>
 
-  <!-- Page-blur backdrop shown while a top menu is open. Blur only, no colour: a tint shows as a line on the darker sides, next to the bar. -->
-  <div data-smenu-blur class="pointer-events-none invisible fixed inset-x-0 bottom-0 top-14 z-30 opacity-0 backdrop-blur-sm transition-opacity duration-200"></div>
+  <!-- Page-blur backdrop shown while a top menu is open. Blur only, no colour, and only as wide as the page: over the
+       darker sides it would smear the straight edge of the page right under the sharp edge of this bar. -->
+  <div data-smenu-blur class="page-blur pointer-events-none invisible absolute inset-x-0 top-14 z-30 opacity-0 backdrop-blur-sm transition-opacity duration-200"></div>
 </header>
 <style>
+  .page-blur { height: calc(100dvh - 3.5rem); } /* the screen without the bar */
   .menu summary::-webkit-details-marker { display: none; }
 </style>
 <script>
