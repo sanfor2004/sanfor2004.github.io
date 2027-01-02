@@ -27,7 +27,7 @@ The live reference is the Sanfor2004 design system (Claude artifact). In code, t
 4. **Borders, not shadows. Lines, not cards.** No box-shadows, no rounded cards, square corners everywhere (radius only on tags and the status dot).
 5. **Orange:** `bg-primary` fills (with `text-ink`), `text-primary-text` when orange is text. Never white on orange, never `text-primary` on paper. One orange moment per section.
 6. **Type:** Syne (`font-display`) for headings/numbers/wordmark, Sora (`font-body`) for everything read. No other fonts.
-7. **Icons:** only `ArrowUpRight` (Lucide, stroke 1.5), the menu icon, and the site logos on /links/ (`data/link-icons.ts`, one colour). No emoji, no decorative icons.
+7. **Icons:** only `ArrowUpRight` (Lucide, stroke 1.5), the menu icon, the open `Book` next to "Blog" in the top bar, and the site logos on /links/ (`data/link-icons.ts`, one colour). No emoji, no decorative icons.
 8. **Motion:** only GradientBand (hero, CSS drift), DecryptedWord, the story crossfade, rough-notation marks and the mobile sticky CTA. All respect `prefers-reduced-motion`. No WebGL backgrounds (see decisions log).
 9. If a request conflicts with these rules, STOP and ask.
 
@@ -92,3 +92,4 @@ Search the repo for `<Placeholder`, `TODO` before adding new ones. Draft article
 - 2027-01-02: **Description bar on app pages** (owner's request): full width, under "Made by", with no visible title. It starts with `story` (what the app does, in plain words) and `features` under the text as tags in the app's own colour, then the facts in columns with icons: systems and tools use their own logos (`data/app-icons.ts`). It replaced the "What it does" section and the details list. Version and license show only when the app really has one.
 - 2027-01-02: **More apps on app pages** (owner's request): full width at the end of the page, under the questions, tall cards in each app's colour, and a last black card "See more applications". There is no right column any more, and no install steps (owner's wish).
 - 2027-01-02: **App page top on phones** (owner's request): the icon stands on top, the name and the rest of the text are under it.
+- 2027-01-02: **Blog in the phone menu** (owner's request): a black button, because it opens a page; the big words there are titles of a list. A small open book (`ui/Book.astro`, filled) stands on the right of the word "Blog", on computers and phones; the owner tried a pen and did not like it.
